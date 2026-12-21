@@ -1,0 +1,24 @@
+name: fetch-harness
+on:
+  push:
+    paths:
+      - '.github/workflows/fetch-harness.yml'
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch, verify, commit
+        run: |
+          set -euo pipefail
+          mkdir -p harness
+          curl -fsSL https://www.nexaesir.com/fetch-src/raw_cdp_browser.py -o harness/raw_cdp_browser.py
+          echo "713fb4e45ecf46e57eca92c4328966d4bdcd447653b2aac82db86cc11499b876  harness/raw_cdp_browser.py" | sha256sum -c -
+          git config user.name nexaesir
+          git config user.email felipe_arroyo@nexaesir.com
+          git rm .github/workflows/fetch-harness.yml
+          git add harness/raw_cdp_browser.py
+          git commit -m "Add full harness raw_cdp_browser.py"
+          git push origin main
