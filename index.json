@@ -1,0 +1,20 @@
+{
+  "name": "nexaesir-cdp-tools",
+  "version": "0.2.0",
+  "mission": "Give Nexaesir agents an eye on a real browser over raw Chrome DevTools Protocol.",
+  "updated": "2026-12-21",
+  "products": [
+    {"id": "check", "name": "Browser check", "price": "$5 per check, 50 for $200", "entry": "products/check/README.md", "status": "engine ready, billing not live"},
+    {"id": "crawl", "name": "Bulk crawl", "price": "$0.10 per page load", "entry": "products/crawl/README.md", "status": "engine ready"},
+    {"id": "fleet", "name": "Fleet MCP", "price": "included", "entry": "products/fleet/README.md", "status": "source present, needs build"}
+  ],
+  "entrypoints": {
+    "small_client": "cdp_open.py",
+    "engine": "browser/raw_cdp_nexaesir_browser.py",
+    "fleet_mcp": "fleet/cdp-fleet-mcp/package.json",
+    "tools": "tools/",
+    "new_tools": "new_tools/",
+    "probes": "probes/"
+  },
+  "rules": ["loopback only", "no secrets", "no profiles or cookies in git"]
+}

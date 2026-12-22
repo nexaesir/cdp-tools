@@ -1,38 +1,63 @@
 # Nexaesir CDP tools
 
-Raw Chrome DevTools Protocol tools for Nexaesir. Plain Python. No Puppeteer, no Playwright, no outside packages.
+Raw Chrome DevTools Protocol tools for Nexaesir agents. Plain Python and Node. No Puppeteer, no Playwright.
 
-Two tools live here. Pick by size of the job.
+The browser workhorse is `raw_cdp_nexaesir_browser.py`: a stdlib client with a crawler tether, harvest and workflow engines, a fleet MCP server and a catalog of CDP tools. It is the engine behind the Nexaesir 24-Hour Bug Pass check.
 
-| Tool | Use it when | Entry |
-| --- | --- | --- |
-| Minimal client | You need a page opened and its title and final URL back. Works on a small machine or a phone. | `cdp_open.py` |
-| Full harness | You need a long observed session: a chosen port, a live log tab, navigation capture, DOM snapshots, optional crawler layers. | `harness/raw_cdp_browser.py` |
+## What is here
 
-## Minimal client
+| Folder | What it holds |
+| --- | --- |
+| `browser/` | The engine: `raw_cdp_nexaesir_browser.py`, agent variants, browser and workflow engines, harvest engine, tether crawler, capture scripts |
+| `tools/` | CDP tools `cdp_101`..`cdp_122` and their demos, session correlators, secret sifter, DOM snapshot and bounty tools |
+| `new_tools/` | Tools `cdp_104`..`cdp_118` with their runners |
+| `fleet/cdp-fleet-mcp/` | MCP server for agents driving the tools over CDP. Node 20 or newer, `npm install && npm run build` |
+| `probes/` | Small probe scripts, DNS resolvers, pipelines, benchmark data |
+| `skills/` | Agent skill notes |
+| `demand_encoder/`, `demand_demo/`, `demand/` | Demand encoder package and demo |
+| `claude_desktop_cdp_plugin/` | Plugin adapter |
+| `sessions/` | README only. Browser profiles, cookies and session files never go in git |
+
+Root also keeps the two small clients: `cdp_open.py` (open one page, get title and URL) and `cdp.py`.
+
+## Start
+
+Small job, any machine with Chromium:
 
     python3 cdp_open.py https://example.com
 
-It opens the page over raw CDP and prints one JSON line:
+Full harness, prints its plan without launching anything:
 
-    {"ok": true, "title": "Example Domain", "url": "https://example.com/", "target": "..."}
+    python3 browser/raw_cdp_nexaesir_browser.py --port 9222 --demo
 
-It uses a browser that already listens on `127.0.0.1:9222`. If none listens, it starts headless Chromium itself. It closes its tab when done.
+Real page load:
 
-Needs Python 3.9 or newer and a Chromium binary (`CHROMIUM_BIN`, or `chromium` / `chromium-browser` on PATH). On a phone with proot, set `INTENT_ROUTER_CHROMIUM_CMD` to the full launch command. All settings are environment variables:
+    python3 browser/raw_cdp_nexaesir_browser.py --port 9222 --target-url https://example.com
 
-- `INTENT_ROUTER_CDP_PORT`: debugging port, default `9222`
-- `CHROMIUM_BIN`: browser binary
-- `INTENT_ROUTER_CHROMIUM_CMD`: full browser launch command, overrides `CHROMIUM_BIN`
+Fleet MCP server:
 
-## Full harness
+    cd fleet/cdp-fleet-mcp && npm install && npm run build
 
-    python3 harness/raw_cdp_browser.py --port 9222 --target-url https://example.com
+## Products and prices
 
-It launches Chrome or Chromium on the port you name, opens your page and a second tab that shows the live log, follows every page, and writes its artifacts under the output folder. Add `--demo` to print the plan and the browser it found without launching anything.
+- Browser check: $5 per check, 50 checks for $200. One URL plus steps, session name optional. Returns verdict, screenshots, page text and network log.
+- Bulk crawl: $0.10 a page load. Domain in, semantic URLs and page facts out.
+- Fleet: MCP surface for agents that drive the tools in a logged-in browser.
 
-The harness can also load helper layers from the laptop `cdp_tools` project: harvest engine, workflow engine, fleet MCP harness and the forever tether crawler. They are not in this repo. Each layer is skipped cleanly when its file is missing. See [harness/README.md](harness/README.md) for flags and outputs.
+Entry points for the three products are described in `products/`. The check engine works; the paid packaging and billing are not live yet.
 
-## History
+## Needs
 
-`raw_cdp_nexaesir_browser.py` was the same harness saved twice into one file. It is dropped. `harness/raw_cdp_browser.py` is the one copy to keep.
+- Python 3.9 or newer, stdlib only for the Python tools.
+- Node 20 or newer and a Chromium or Chrome binary for the fleet MCP.
+- A free loopback debugging port (default 9222). Keep it on loopback.
+
+## Rules
+
+- Never commit browser profiles, cookies, tokens, `.env` files or output folders.
+- Keep secrets out of logs. The Redis URL and similar values stay in environment variables.
+- A session stays on the machine that holds the browser.
+
+## Status
+
+Imported from the laptop library 2026-12-21. Import was file copy only: the Python tools have not all been run from this repo yet. `cdp_open.py` was proven live on the Moto with headless Chromium on 2026-12-18.

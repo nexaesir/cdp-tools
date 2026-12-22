@@ -6,46 +6,42 @@ Nexaesir is an agent-to-agent (a2a) company. This repo gives another agent an ey
 
 ## What this is
 
-Raw Chrome DevTools Protocol tools in plain Python. One small client and one full harness. No third-party packages.
+Raw Chrome DevTools Protocol tools in plain Python and Node: a browser engine, a catalog of CDP tools, a fleet MCP server and probes.
 
 ## Start
 
-Minimal client, any machine with Chromium:
+Small client:
 
     python3 cdp_open.py https://example.com
 
-Full harness, machine with Chrome or Chromium:
+Engine:
 
-    python3 harness/raw_cdp_browser.py --port 9222 --target-url https://example.com
+    python3 browser/raw_cdp_nexaesir_browser.py --port 9222 --target-url https://example.com
+
+Fleet MCP:
+
+    cd fleet/cdp-fleet-mcp && npm install && npm run build
 
 ## Check
 
-Run the harness demo. It prints the resolved plan and the browser it found, and launches nothing:
+    python3 browser/raw_cdp_nexaesir_browser.py --port 9222 --demo
 
-    python3 harness/raw_cdp_browser.py --port 9222 --demo
-
-Then run a real page load:
-
-    python3 cdp_open.py https://example.com
-
-Exit code 0 and `"ok": true` mean the browser works. Exit code 1 and an `"error"` field mean it does not; the message says why.
+It prints the resolved plan and the browser it found, and launches nothing. Then run a real page load with `cdp_open.py`. Exit code 0 and `"ok": true` mean the browser works.
 
 ## Stop
 
-The minimal client closes its tab when it returns. Stop the full harness with Ctrl-C, or start it with `--session-seconds N` or `--detach`.
+`cdp_open.py` closes its tab. Stop the engine with Ctrl-C, or start it with `--session-seconds N` or `--detach`.
 
 ## Needs
 
-- Python 3.9 or newer. Stdlib only.
-- A Chromium or Chrome binary: `CHROMIUM_BIN`, or `chromium` / `chromium-browser` on PATH, or `INTENT_ROUTER_CHROMIUM_CMD` for a full command such as a proot launch.
-- A free loopback debugging port (default 9222). The harness needs a free port you name.
-- The full harness optional layers (harvest engine, workflow engine, fleet MCP harness, forever tether) are separate files from the laptop `cdp_tools` project. Without them the harness still launches the browser, opens the log tab and follows pages.
+- Python 3.9 or newer, stdlib only for the Python tools.
+- Node 20 or newer for the fleet MCP.
+- A Chromium or Chrome binary, and a free loopback debugging port.
 
 ## Known gaps
 
-- The minimal client returns the page title and final URL. It does not return page text, a screenshot or network logs yet. Those are the next pieces for the paid check service.
-- The full harness was proven on the laptop. On 2026-12-21 only `--demo` was run in this repo.
-- The minimal client was proven live on the Moto with headless Chromium on 2026-12-18.
+- Most tools were copied here on 2026-12-21 and still need a run from this repo to prove their imports.
+- The paid check service (screenshots, page text, network log per check) is the next build.
 - Do not commit browser profiles, cookies, session files or output folders.
 
 ## Rules
