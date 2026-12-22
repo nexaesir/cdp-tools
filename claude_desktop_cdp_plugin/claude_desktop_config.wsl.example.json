@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "cdp-fleet-mcp": {
+      "command": "wsl.exe",
+      "args": [
+        "-d",
+        "<DISTRO>",
+        "--",
+        "bash",
+        "-lc",
+        "cd /home/felipe_arroyo/cdp_tools/cdp_harness/cdp-fleet-mcp && CDP_BROWSER_URL=http://127.0.0.1:<PORT> node dist/server.js"
+      ],
+      "env": {}
+    },
+    "cdp-dom-bounty": {
+      "command": "wsl.exe",
+      "args": [
+        "-d",
+        "<DISTRO>",
+        "--",
+        "bash",
+        "-lc",
+        "cd /home/felipe_arroyo/cdp_tools && python3 cdp_dom_bounty_mcp.py"
+      ],
+      "env": {}
+    }
+  }
+}

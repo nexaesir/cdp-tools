@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "cdp-fleet-mcp": {
+      "command": "node",
+      "args": [
+        "C:\\path\\to\\repo\\felipe_arroyo\\cdp_tools\\cdp_harness\\cdp-fleet-mcp\\dist\\server.js"
+      ],
+      "env": {
+        "CDP_BROWSER_URL": "http://127.0.0.1:<PORT>"
+      }
+    },
+    "cdp-dom-bounty": {
+      "command": "python",
+      "args": [
+        "C:\\path\\to\\repo\\felipe_arroyo\\cdp_tools\\cdp_dom_bounty_mcp.py"
+      ],
+      "env": {}
+    }
+  }
+}

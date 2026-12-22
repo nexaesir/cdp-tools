@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Demo script for cdp_115_isolated_world_stealth_manager.
+
+Creates isolated worlds with randomized names to avoid detection via
+execution context descriptor enumeration.
+"""
+import asyncio
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from cdp_115_isolated_world_stealth_manager import (
+    CONFIGURATION_KEY,
+    run_stealth_manager,
+)
+
+
+async def amain():
+    cfg = dict(CONFIGURATION_KEY)
+    cfg["target_url"] = "https://cloud.browser-use.com/dashboard"
+    cfg["out_dir"] = "/home/felipe_arroyo/cdp_artifacts/isolated_world_demo_115"
+    cfg["rotation_count"] = 3
+
+    result = await run_stealth_manager(
+        cfg["target_url"],
+        scope_origins=cfg["scope_origins"],
+        rotation_count=cfg["rotation_count"],
+        name_prefix=cfg["name_prefix"],
+        name_hex_len=cfg["name_hex_len"],
+        cdp_endpoint=cfg["cdp_endpoint"],
+        out_dir=cfg["out_dir"],
+        cfg=cfg,
+    )
+    print(json.dumps(result, indent=2, default=str))
+
+
+def main():
+    asyncio.run(amain())
+
+
+if __name__ == "__main__":
+    main()

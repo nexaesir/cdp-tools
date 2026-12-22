@@ -1,0 +1,40 @@
+{
+  "name": "cdp-fleet-mcp",
+  "version": "1.0.0",
+  "description": "Raw-Chrome-DevTools-Protocol MCP server exposing a 103-tool agentic CDP catalog",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "cdp-fleet-mcp": "dist/server.js"
+  },
+  "files": [
+    "dist",
+    "src/js",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-assets.mjs",
+    "parse-gate": "node scripts/parse-gate.mjs",
+    "fixture": "node scripts/fixture-server.mjs",
+    "verify": "node scripts/verify-all.mjs",
+    "verify:parse": "npm run parse-gate",
+    "verify:gate": "node scripts/verify-skills.mjs --gate --templates",
+    "canary": "node scripts/live-readonly-observer.mjs",
+    "inspect": "npx -y @modelcontextprotocol/inspector dist/server.js",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.3.1",
+    "devtools-protocol": "0.0.1696802",
+    "ioredis": "^6.0.0",
+    "puppeteer-core": "^25.14.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}

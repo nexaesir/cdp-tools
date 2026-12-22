@@ -1,0 +1,12 @@
+{
+  "runs": 30,
+  "median_ms": 5.255,
+  "min_ms": 3.57,
+  "max_ms": 6.73,
+  "p95_ms": 6.52,
+  "finding_counts": [
+    16
+  ],
+  "finding_count": 16,
+  "snapshot_sha256": "b310b03fa887e2f55235f16bca68aa7f16a5e755911a321a0176a797f7f40d33"
+}

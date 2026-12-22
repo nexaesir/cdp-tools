@@ -1,0 +1,44 @@
+{
+  "demo_id": "dmo_42dc958ff5cc",
+  "demo_status": "DEMO-STRATED",
+  "gates": [
+    {
+      "evidence": {
+        "chain_size": 3,
+        "opportunity_ids": [
+          "opp_000000000001"
+        ]
+      },
+      "gate": "compose",
+      "problems": [],
+      "verdict": "PASS"
+    },
+    {
+      "evidence": {
+        "catalog_unresolved": [],
+        "plan_deterministic": true,
+        "py_compile": "ok"
+      },
+      "gate": "offline",
+      "problems": [],
+      "verdict": "PASS"
+    },
+    {
+      "evidence": {
+        "elapsed_ms": 437,
+        "forced_fail": false,
+        "ok": true,
+        "step": {
+          "tool_id": 1,
+          "tool_name": "cdp_01_zero_delay_spa_execution"
+        },
+        "typed_error": null
+      },
+      "gate": "live",
+      "problems": [],
+      "verdict": "PASS"
+    }
+  ],
+  "input_mode": "synthetic_fixture",
+  "overall": "PASS"
+}

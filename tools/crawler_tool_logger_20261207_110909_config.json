@@ -1,0 +1,25 @@
+{
+  "logger_script": "/home/felipe_arroyo/cdp_tools/crawler_logger.py",
+  "logger_version": "1.0.0",
+  "generated_at": "2026-12-07T19:09:09.488Z",
+  "data_file": "/home/felipe_arroyo/cdp_tools/crawler_tool_logger_20261207_110909_data.jsonl",
+  "config_file": "/home/felipe_arroyo/cdp_tools/crawler_tool_logger_20261207_110909_config.json",
+  "crawler_source": "/home/felipe_arroyo/cdp_tools/forever_crawler_cdp_v2.py",
+  "crawler_source_sha256": null,
+  "crawler_declared_defaults": {
+    "config_extract_error": "[Errno 2] No such file or directory: '/home/felipe_arroyo/cdp_tools/forever_crawler_cdp_v2.py'"
+  },
+  "crawler_out_dir": "/home/felipe_arroyo/cdp_tools/forever_crawler_cdp_v2_out",
+  "crawler_log": "/home/felipe_arroyo/cdp_tools/forever_crawler_cdp_v2_out/forever_crawler_cdp_v2.log",
+  "project_dir": "/home/felipe_arroyo/cdp_tools",
+  "poll_seconds": 1.0,
+  "monitor_mode": "passive; process discovery + structured-log tail + artifact polling",
+  "important_signals": [
+    "run/worker lifecycle",
+    "URL claims/outcomes/retries",
+    "CDP memory/extraction/fallback",
+    "download matches and SHA-256",
+    "discovery/queue/worker coordination",
+    "signed evidence and artifacts"
+  ]
+}

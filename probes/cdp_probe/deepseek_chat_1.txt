@@ -1,0 +1,3777 @@
+
+HubSpot PoC design
+Bounty programs for scan targets
+Standardized Codebase Structure
+Mount Documents Termux Ubuntu
+Income vs history benefits
+PoC found tokens
+Agentic CDP architecture ideas
+Free plan questions
+Seehase litigation risk review
+Fix US keyboard layout
+Motion to dismiss analysis
+Google search scraper script
+Police crawler config enhancement
+Browser credit use
+Police BWC crawler integration
+Crawler PPO Setup
+GLM model config data
+Crawler coordination fixes
+Bounty programs for scan targets
+I have these.  What bounties can I apply to
+Length limit reached. DeepSeek can only read the first 28%.
+The user has provided a large JSON file from security scanning of HubSpot and Notion. They want to know what bug bounty programs they can apply to. I need to search for relevant programs. I'll search for HubSpot, Notion, Airtable, Asana, Slack, Files.com bug bounty programs.
+
+Found 53 web pages
+The search results provide information on HubSpot, Notion, Airtable, Asana, Slack, and Files.com bug bounty programs. I need to analyze the user's data to see if any findings are relevant. The user's data includes HubSpot (app.hubspot.com), Notion (www.notion.so), Files.com (my-company.files.com), Airtable (airtable.com), Asana (app.asana.com), and Slack (hackclub.slack.com). I should open some of these results to get more details on scope.
+
+Read 6 pages
+HackerOne
+Notion Labs, Inc. - Bug Bounty Program | HackerOne
+Airtable
+asana on Bugcrowd - Bug Bounty Scope | bbscope.com
+HackerOne
+View All
+The user's data includes findings from HubSpot, Notion, Files.com, Airtable, Asana, and Slack. I need to assess which of these findings are likely in scope for bug bounty programs. The data shows "hidden fields" and "anomalies" detected. For HubSpot, the target is app.hubspot.com, which is in scope for HubSpot's HackerOne program. The hidden fields include "IP", "GeoIpInfo.country", "type", "correlationId". These might be considered information disclosure. For Notion, the target is www.notion.so, which is in scope. The hidden fields include a large amount of Statsig config data, which may be considered public configuration, not necessarily a vulnerability. For Files.com, the target is my-company.files.com, which is in scope for Files.com. For Airtable, the target is airtable.com/appLx3b8wF3cyfoMd/shrWo1VUVq7mJS6CB. Airtable's scope includes staging.airtable.com, but airtable.com is listed as not bounty eligible. However, the specific path might be part of the application. For Asana, the target is app.asana.com, which is in scope. For Slack, the target is hackclub.slack.com, which may not be in scope because Slack's scope includes slack.com, app.slack.com, api.slack.com, but not arbitrary subdomains like hackclub.slack.com. However, I should verify. The user wants to know "What bounties can I apply to". I need to provide a structured answer indicating which programs are applicable based on the data. I'll categorize as: HubSpot (likely in scope), Notion (likely in scope but findings may be informational), Files.com (in scope), Asana (in scope), Slack (unlikely due to subdomain), Airtable (likely out of scope for main domain). I'll also mention the bounty ranges. I'll also note that the data may not represent actual vulnerabilities; they are just hidden fields. I should advise checking program policies and potentially reporting if there is a real security impact. Now I'll formulate the final answer.
+
+Based on the scan data you've shared, you have results from several different platforms. Whether you can submit a bounty for each one depends on if the specific finding falls within that company's official bug bounty scope and demonstrates a real security impact. The "hidden fields" you detected (like IP addresses, configuration IDs, and feature flags) are often not considered vulnerabilities on their own, but could be part of a valid report if you can show how they lead to a concrete security issue (e.g., privacy violation, data leakage, or unauthorized access).
+
+Here’s a breakdown of the bounty programs you can potentially apply to for each platform in your data:
+
+🎯 HubSpot (app.hubspot.com)
+Program & Scope: This is likely in-scope. HubSpot runs a program on HackerOne, and the wildcard app*.hubspot.com is explicitly listed as a bounty-eligible asset.
+
+Key Findings: Your data shows hidden fields like IP, GeoIpInfo.country, type, and correlationId.
+
+Submission Tip: HubSpot's policy states that vulnerabilities introduced by their hosting platform are in-scope. If you can demonstrate that the exposure of an IP or geo-location data crosses a privacy boundary for a user, it may be considered. However, XSS findings are subject to specific eligibility criteria.
+
+📝 Notion (www.notion.so)
+Program & Scope: This is in-scope. Notion's HackerOne program covers assets like Public API, Notion Frontend, and the main application. The target www.notion.so aligns with their scope.
+
+Key Findings: Your scan captured a massive amount of Statsig configuration data (experiment names, salts, target IDs, rules).
+
+Submission Tip: This type of data is often considered informational or public configuration rather than a security vulnerability. Unless you can prove that this exposed configuration data directly leads to a bypass of a paywall, a security control, or exposes sensitive user information (which Notion's policy explicitly excludes for AI responses and in-app contact forms), it is unlikely to be bounty-eligible.
+
+📁 Files.com (my-company.files.com)
+Program & Scope: This is in-scope. Files.com runs its program exclusively through HackerOne, and the scope includes customer-assigned subdomains like your-assigned-subdomain.files.com.
+
+Key Findings: The scan targeted a secure_docs folder path.
+
+Submission Tip: If the probe revealed unauthorized access to files or folder structures that should be private, this would be a valid finding. Otherwise, simple detection of a folder path without demonstrated access control bypass is less likely to be rewardable.
+
+📋 Asana (app.asana.com)
+Program & Scope: This is in-scope. Asana's program (on Bugcrowd) explicitly lists https://app.asana.com and *.app.asana.com as in-scope assets.
+
+Key Findings: Your scan targeted a task/project URL.
+
+Submission Tip: Similar to Files.com, you would need to demonstrate a vulnerability, such as a bypass of access controls that allows you to view tasks or projects you shouldn't have access to.
+
+💬 Slack (hackclub.slack.com)
+Program & Scope: This is likely out-of-scope. Slack's HackerOne scope includes slack.com, app.slack.com, api.slack.com, and specific subdomains, but arbitrary workspace subdomains like hackclub.slack.com are not listed as in-scope assets.
+
+Submission Tip: You would need to find a vulnerability that affects the main Slack platform (e.g., a bug in the Slack app or API) to be eligible. A finding specific to the hackclub workspace is generally not accepted.
+
+🗂️ Airtable (airtable.com)
+Program & Scope: This is likely out-of-scope for the main domain. Airtable's program explicitly lists airtable.com as "not bounty eligible" . Their bounty-eligible assets are primarily staging environments (e.g., staging.airtable.com, *.staging.airtable.com).
+
+Submission Tip: The URL you probed (https://airtable.com/app.../shr...) is on the production domain. Unless you can pivot this to a bug on one of their in-scope staging assets, it is unlikely to be rewardable.
+
+💡 Summary & Next Steps
+The most promising programs to review are HubSpot, Notion, Files.com, and Asana, as your scan targets for them are clearly within the defined scope. For Slack and Airtable, the specific subdomains/domains you probed are out-of-scope.
+
+Before submitting, carefully review each program's full policy on HackerOne or Bugcrowd to ensure your specific finding (e.g., an IP disclosure or a configuration leak) meets their criteria for a rewardable vulnerability, as "informational" findings are often not eligible.
+
+Can you give me the urls for all bug bounty programs so I can read up on the rules of engagement
+The user wants URLs for bug bounty programs to read rules of engagement. I need to search for each platform: HubSpot, Notion, Files.com, Asana, Slack, Airtable. I'll perform parallel searches for all six platforms.
+
+Found 55 web pages
+The search results provide URLs for each platform's bug bounty program. I need to extract the main program URLs and possibly the policy/scope pages. I'll open the relevant pages to confirm details and get the exact URLs. I'll open the main program pages for each platform, as well as the policy scope pages if available.
+
+Read 6 pages
+HackerOne
+Notion Labs, Inc. - Bug Bounty Program | HackerOne
+Files.com - Bug Bounty Program | HackerOne
+https://asana.com/.well-known/security.txt
+HackerOne
+View All
+The opened pages provide URLs for each program. I'll compile the main program URLs and policy/scope pages for all six platforms. I need to include HubSpot, Notion, Files.com, Asana, Slack, Airtable. I'll present them clearly.
+
+Here are the official bug bounty program URLs for each platform in your scan, so you can review their specific rules of engagement directly.
+
+🎯 HubSpot (HackerOne)
+Main Program Page: https://hackerone.com/hubspot
+
+Policy & Scope (Authoritative): https://hackerone.com/hubspot/policy_scopes
+
+📝 Notion (HackerOne)
+Main Program Page: https://hackerone.com/notion
+
+Policy & Scope (Authoritative): https://hackerone.com/notion/policy_scopes
+
+📁 Files.com (HackerOne)
+Main Program Page: https://hackerone.com/files
+
+Policy & Scope (Authoritative): https://hackerone.com/files/policy_scopes
+
+📋 Asana (Bugcrowd)
+Main Program Page: https://bugcrowd.com/asana
+
+Program Engagements Page: https://bugcrowd.com/engagements/asana
+
+💬 Slack (HackerOne)
+Main Program Page: https://hackerone.com/slack
+
+Policy & Scope (Authoritative): https://hackerone.com/slack/policy_scopes
+
+🗂️ Airtable (HackerOne)
+Main Program Page: https://hackerone.com/airtable
+
+Policy & Scope (Authoritative): https://hackerone.com/airtable/policy_scopes
+
+A good rule of thumb is to always start with the "Policy & Scope" page for each program on HackerOne, or the "Program Details" tab on Bugcrowd, as that is the legally authoritative document for what is in-scope and how rewards are determined.
+
+Encode this chats there's as a skill compatible with opencode complete with code snippets
+The user wants me to encode the chat history as a "skill compatible with opencode" complete with code snippets. I need to research the format/specification for opencode skills. I'll search for the relevant documentation.
+
+Found 22 web pages
+The search results show relevant documentation. I need to open the most authoritative source for the skill format. The top result "Agent Skills" from opencode.ai seems most authoritative. Also the GitHub raw content and the "Skills System - Oh My OpenCode" might have examples. I'll open several relevant links.
+
+Read 4 pages
+Agent Skills - Agent Skills
+Creating Custom Skills - Oh My OpenCode
+Skills System - Oh My OpenCode
+Agent Skills - OpenCode
+I have enough information to construct the skill. The skill should encode the chat history as reusable instructions. I need to include YAML frontmatter with name, description, etc., and the markdown body containing the workflow and code snippets. The user wants "code snippets" included. I'll create a skill that encapsulates the bug bounty triage workflow discussed. I'll include Python code snippets for parsing the JSON, extracting targets, mapping to platforms, and looking up program URLs. I'll also include a section on submission guidelines. I need to ensure the skill follows the OpenCode format: YAML frontmatter, proper name (kebab-case), description, etc. I'll also mention placement in .opencode/skills/bug-bounty-triage/SKILL.md.
+
+Here is the chat history encoded as a reusable OpenCode skill. It packages the analysis workflow, platform mapping, and program lookup logic from our conversation into a structured SKILL.md file that an agent can load on demand.
+
+📁 SKILL.md – Bug Bounty Triage Assistant
+markdown
+---
+name: bug-bounty-triage
+description: Analyze scan JSON payloads, map exposed assets to bug bounty programs, and retrieve authoritative rules of engagement. Use when a user provides recon/probe JSON containing URLs (e.g., HubSpot, Notion, Slack) and asks which bounty programs apply or requests program URLs.
+license: MIT
+compatibility: opencode
+metadata:
+  audience: security-researchers
+  workflow: recon-to-bounty
+---
+
+## What I do
+
+- Parse structured scan results (JSON) to extract probed target URLs.
+- Classify each URL by SaaS platform (HubSpot, Notion, Files.com, Asana, Slack, Airtable).
+- Determine likely in-scope vs. out-of-scope status based on public program policies.
+- Return the official HackerOne or Bugcrowd program pages for rules of engagement.
+- Highlight common pitfalls (e.g., informational findings, out-of-scope subdomains).
+
+## When to use me
+
+Use this skill when you have raw probe/scan data (like `hubspot_combined_results.txt`) and need to quickly know which platforms have active bounty programs, which specific findings are worth reporting, and where to read the exact policy before submitting.
+
+## Workflow
+
+### Phase 1 – Extract targets from scan JSON
+
+Load the JSON and pull every `target`, `url`, or `probed_url` field.
+
+```python
+import json
+from urllib.parse import urlparse
+
+def extract_targets(raw_json_path: str) -> list[str]:
+    with open(raw_json_path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    targets = set()
+
+    # Top-level aggregated targets (if present)
+    for t in data.get("summary", {}).get("aggregated_targets_probed", []):
+        targets.add(t)
+
+    # Runs -> raw_payload -> target
+    for run in data.get("runs", []):
+        payload = run.get("raw_payload", {})
+        if "target" in payload:
+            targets.add(payload["target"])
+        # Live runs may have a list of targets
+        for t in payload.get("targets", []):
+            if isinstance(t, dict) and "url" in t:
+                targets.add(t["url"])
+
+    return sorted(targets)
+
+# Example usage
+targets = extract_targets("hubspot_combined_results.txt")
+for t in targets:
+    print(t)
+Phase 2 – Map each host to a SaaS platform
+Use the hostname (and sometimes the path) to assign a platform label.
+
+python
+PLATFORM_PATTERNS = {
+    "hubspot":   ["app.hubspot.com", "www.hubspot.com", "wtcfns.hubspot.com"],
+    "notion":    ["www.notion.so", "app.notion.com", "exp.notion.com"],
+    "files_com": ["files.com", "my-company.files.com"],
+    "asana":     ["app.asana.com"],
+    "slack":     ["slack.com", "app.slack.com", "api.slack.com"],
+    "airtable":  ["airtable.com", "staging.airtable.com"],
+}
+
+def classify_platform(url: str) -> str | None:
+    host = urlparse(url).hostname or ""
+    for platform, domains in PLATFORM_PATTERNS.items():
+        for d in domains:
+            if host == d or host.endswith("." + d):
+                return platform
+    return None
+
+# Example
+for t in targets:
+    print(t, "->", classify_platform(t))
+Phase 3 – Determine bounty eligibility
+Based on public program scopes (as of the conversation date), apply this decision table.
+
+python
+BOUNTY_STATUS = {
+    "hubspot":  "in-scope (HackerOne)",
+    "notion":   "in-scope (HackerOne)",
+    "files_com":"in-scope (HackerOne) – subdomains in scope",
+    "asana":    "in-scope (Bugcrowd) – app.asana.com explicitly listed",
+    "slack":    "likely out-of-scope for workspace subdomains (e.g., hackclub.slack.com); main platform only",
+    "airtable": "likely out-of-scope for production airtable.com; staging assets only",
+}
+
+def bounty_status(platform: str | None) -> str:
+    if platform is None:
+        return "unknown platform – review manually"
+    return BOUNTY_STATUS.get(platform, "unknown – review manually")
+Phase 4 – Look up official rules of engagement
+Return the authoritative policy/scope URLs for each platform.
+
+python
+PROGRAM_URLS = {
+    "hubspot": {
+        "program": "https://hackerone.com/hubspot",
+        "policy":  "https://hackerone.com/hubspot/policy_scopes",
+    },
+    "notion": {
+        "program": "https://hackerone.com/notion",
+        "policy":  "https://hackerone.com/notion/policy_scopes",
+    },
+    "files_com": {
+        "program": "https://hackerone.com/files",
+        "policy":  "https://hackerone.com/files/policy_scopes",
+    },
+    "asana": {
+        "program": "https://bugcrowd.com/asana",
+        "engagements": "https://bugcrowd.com/engagements/asana",
+    },
+    "slack": {
+        "program": "https://hackerone.com/slack",
+        "policy":  "https://hackerone.com/slack/policy_scopes",
+    },
+    "airtable": {
+        "program": "https://hackerone.com/airtable",
+        "policy":  "https://hackerone.com/airtable/policy_scopes",
+    },
+}
+
+def program_links(platform: str | None) -> dict[str, str] | None:
+    if platform is None:
+        return None
+    return PROGRAM_URLS.get(platform)
+Phase 5 – Quick risk notes for common findings
+HubSpot: IP / GeoIP leaks are often informational unless they cross a privacy boundary; XSS has specific eligibility criteria.
+
+Notion: Statsig configuration dumps (experiments, salts, feature flags) are generally public configuration and not bounty-eligible unless they bypass a security control.
+
+Files.com: A folder path alone is not a vulnerability; you must demonstrate unauthorized access (access-control bypass).
+
+Asana: Task/project URLs need an access-control bypass (viewing data without permission) to qualify.
+
+Slack: Workspace-specific findings (e.g., hackclub.slack.com) are out-of-scope; focus on the core platform.
+
+Airtable: airtable.com is explicitly not bounty-eligible; staging assets are in-scope.
+
+Example: end-to-end triage script
+python
+def triage(raw_json_path: str):
+    targets = extract_targets(raw_json_path)
+    seen = set()
+    for t in targets:
+        p = classify_platform(t)
+        if p in seen:
+            continue
+        seen.add(p)
+        print(f"\n=== {p or 'UNKNOWN'} ===")
+        print(f"Target example: {t}")
+        print(f"Bounty status: {bounty_status(p)}")
+        links = program_links(p)
+        if links:
+            for label, url in links.items():
+                print(f"{label}: {url}")
+
+# Run
+triage("hubspot_combined_results.txt")
+Notes
+Always re-check program policies before submission; scopes change.
+
+“Hidden fields” in scan output are not vulnerabilities by themselves—they need a demonstrated security impact.
+
+When in doubt, start with the Policy & Scope page on HackerOne or the Program Details tab on Bugcrowd.
+
+text
+Regenerate the skill. Include in it the requirement that each um each uh solution attempted should be reduced to a Python script structured in the way outlined in the upload that I gave you and include the uh output structure.
+The user wants me to regenerate the skill to include:
+
+A requirement that each solution attempted should be reduced to a Python script
+
+Structured in the way outlined in "the upload that I gave you" — referring to the hubspot_combined_results.txt file structure
+
+Include the output structure
+
+So I need to look at the uploaded file structure:
+
+summary with total_runs_combined, total_anomalies_and_exposures, aggregated_targets_probed
+
+runs array with meta (run_id, source_file, anomalies_detected) and raw_payload
+
+raw_payload has run_id, target (for probe runs) or started_at, targets array (for live runs)
+
+Probe iterations have loop, net_bytes, visible_chars, hidden_fields_count, hidden_fields_sample or hidden_fields (with key/value), diff_path, anomaly
+
+Live targets have url, json_response_count, json_response_urls, inner_text_len, dom_text_len, ax_node_count, screenshot, exposures with fully_hidden, dom_only, ax_only, each containing path, value, source
+
+So the skill needs to specify that:
+
+Each triage solution is a Python script
+
+The script's INPUT is the uploaded JSON structure
+
+The script's OUTPUT should follow a similar structured JSON format
+
+Let me design the output structure. It should mirror the input: a summary + findings. Something like:
+
+json
+{
+  "summary": {
+    "total_targets_analyzed": 10,
+    "platforms_detected": [...],
+    "in_scope_count": ...,
+    "out_of_scope_count": ...
+  },
+  "findings": [
+    {
+      "target": "...",
+      "hostname": "...",
+      "platform": "hubspot",
+      "bounty_status": "in-scope",
+      "program_links": {...},
+      "raw_signals": {
+        "anomaly_count": 48,
+        "hidden_field_keys": ["IP", "GeoIpInfo.country", "type", "correlationId"],
+        "exposure_paths": [...]
+      },
+      "risk_notes": [...],
+      "recommended_action": "..."
+    }
+  ]
+}
+The skill should include:
+
+Requirement: each solution is a Python script
+
+Input structure specification (from the upload)
+
+Output structure specification
+
+Parsing code
+
+Classification code
+
+Enrichment (bounty status, links, risk notes)
+
+Output writing code
+
+Example end-to-end script
+
+Let me write this cleanly as a SKILL.md with clear structure and code snippets. The user's tone is casual with filler words, but the output should be professional and technical.
+
+Key requirements to embed:
+
+Each solution attempted MUST be reduced to a standalone Python script
+
+The script MUST accept the uploaded JSON as input (either path arg or stdin)
+
+The script MUST emit a structured JSON output matching the specified schema
+
+The output structure should mirror the input's shape (summary + findings/array)
+
+Let me write the full output schema in detail and code that produces it.
+
+I should keep it comprehensive but well-organized. Let me structure the SKILL.md:
+
+Frontmatter
+
+What I do
+
+When to use me
+
+Hard requirements (NEW - the Python script + structure requirement)
+
+Input structure (from upload)
+
+Output structure (NEW - the required schema)
+
+Workflow (phases) with code
+
+Reference: platform table, program URLs, risk notes
+
+Let me be careful about the output structure - it should be concrete with example.
+
+Let me draft:
+
+markdown
+---
+name: bug-bounty-triage
+description: ...
+license: MIT
+compatibility: opencode
+metadata:
+  ...
+---
+
+## What I do
+...
+
+## When to use me
+...
+
+## ⚠️ Hard requirements
+
+Every solution attempted under this skill MUST be reduced to a standalone Python script that:
+
+1. **Reads** the uploaded scan bundle (the JSON structure defined in [Input structure](#input-structure)). Accept a file path as `sys.argv[1]` or read from `sys.stdin`.
+2. **Classifies** every target URL by SaaS platform.
+3. **Enriches** each platform with bounty status, program links, and risk notes.
+4. **Emits** a single JSON document to stdout (or to a path given as `sys.argv[2]`) whose shape exactly matches the [Output structure](#output-structure).
+
+No interactive scripts, no Jupyter notebooks, no ad-hoc REPL commands. If an approach can't be expressed as one Python script with the above contract, it is not a valid solution under this skill.
+
+## Input structure
+
+The scan bundle you receive looks like `hubspot_combined_results.txt`:
+
+```json
+{
+  "summary": {
+    "total_runs_combined": 7,
+    "total_anomalies_and_exposures": 31377,
+    "aggregated_targets_probed": ["https://app.hubspot.com/contacts/", ...]
+  },
+  "runs": [
+    {
+      "meta": {
+        "run_id": "probe_...",
+        "source_file": "output/bundle_....json",
+        "anomalies_detected": 48
+      },
+      "raw_payload": {
+        "run_id": "...",
+        "target": "https://app.hubspot.com/contacts/",
+        "iterations": [
+          {
+            "loop": 3,
+            "net_bytes": 75,
+            "visible_chars": 781,
+            "hidden_fields_count": 1,
+            "hidden_fields_sample": ["IP"],         // probe runs (compact)
+            "hidden_fields": [                        // probe runs (verbose)
+              {"key": "IP", "value": "2607:fb91:..."}
+            ],
+            "diff_path": "output/diffs_.../loop_003_diff.json",
+            "anomaly": true
+          }
+        ],
+        "anomalies_detected": 48
+      }
+    },
+    {
+      "meta": {...},
+      "raw_payload": {                               // live runs have a different shape
+        "run_id": "live_...",
+        "started_at": 1792989488.36,
+        "targets": [
+          {
+            "url": "https://app.hubspot.com/contacts/123/record/...",
+            "json_response_count": 3,
+            "json_response_urls": ["..."],
+            "inner_text_len": 0,
+            "dom_text_len": 0,
+            "ax_node_count": 119,
+            "screenshot": "target_01.png",
+            "exposures": {
+              "fully_hidden": [
+                {"path": "IP", "value": "2607:...", "source": "https://..."}
+              ],
+              "dom_only": [],
+              "ax_only": [
+                {"path": "...", "value": "...", "source": "..."}
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
+Two run shapes exist:
+
+Probe runs — raw_payload.target is a string; details in raw_payload.iterations[].
+
+Live runs — raw_payload.targets[] is a list; details in each target's exposures.
+
+The triage script must handle both.
+
+Output structure
+The triage script MUST emit exactly this schema (JSON, UTF-8, 2-space indent):
+
+json
+{
+  "summary": {
+    "schema_version": "1.0",
+    "generated_at": "2026-10-27T12:34:56Z",
+    "input_file": "hubspot_combined_results.txt",
+    "total_runs_read": 7,
+    "total_targets_analyzed": 6,
+    "platforms_detected": ["hubspot", "notion", "files_com", "asana", "slack", "airtable"],
+    "in_scope_platforms": ["hubspot", "notion", "files_com", "asana"],
+    "out_of_scope_platforms": ["slack", "airtable"],
+    "unknown_platforms": []
+  },
+  "findings": [
+    {
+      "target": "https://app.hubspot.com/contacts/",
+      "hostname": "app.hubspot.com",
+      "platform": "hubspot",
+      "bounty_status": "in-scope",
+      "program_links": {
+        "program": "https://hackerone.com/hubspot",
+        "policy": "https://hackerone.com/hubspot/policy_scopes"
+      },
+      "raw_signals": {
+        "anomaly_count": 48,
+        "iterations_observed": 50,
+        "hidden_field_keys": ["IP", "GeoIpInfo.country", "type", "correlationId"],
+        "exposure_paths": [],
+        "json_response_urls": []
+      },
+      "risk_notes": [
+        "IP / GeoIP leaks are often informational unless they cross a privacy boundary.",
+        "XSS findings have specific eligibility criteria."
+      ],
+      "recommended_action": "Review policy scopes before submitting; demonstrate concrete impact."
+    }
+  ]
+}
+Field semantics:
+
+Field	Type	Notes
+summary.schema_version	string	Always "1.0" for this skill
+summary.generated_at	string (ISO-8601 UTC)	Timestamp of run
+summary.input_file	string	Path used to read the bundle
+summary.total_runs_read	int	Length of runs[]
+summary.total_targets_analyzed	int	Length of findings[]
+summary.platforms_detected	string[]	Unique platforms from findings
+summary.in_scope_platforms	string[]	Subset where bounty_status == "in-scope"
+summary.out_of_scope_platforms	string[]	Subset where bounty_status starts with "out-of-scope"
+summary.unknown_platforms	string[]	Subset where platform is null / unknown
+findings[].target	string	The probed URL
+findings[].hostname	string	Parsed hostname
+findings[].platform	string | null	From PLATFORM_PATTERNS
+findings[].bounty_status	string	One of in-scope, out-of-scope, unknown
+findings[].program_links	object | null	From PROGRAM_URLS
+findings[].raw_signals.anomaly_count	int	Sum of iterations[].anomaly flags and exposures counts
+findings[].raw_signals.iterations_observed	int	Length of iterations[]
+findings[].raw_signals.hidden_field_keys	string[]	Unique keys from hidden_fields_sample, hidden_fields[].key, and exposures.*[].path
+findings[].raw_signals.exposure_paths	string[]	Unique path values from live-run exposures
+findings[].raw_signals.json_response_urls	string[]	From live-run json_response_urls
+findings[].risk_notes	string[]	Per-platform boilerplate from RISK_NOTES
+findings[].recommended_action	string	Per-platform boilerplate from RECOMMENDED_ACTIONS
+Each finding MUST include every field above, even when empty ([], null, or "").
+
+Workflow (all inside one Python script)
+Phase 1 – Extract targets from both run shapes
+python
+import json
+from urllib.parse import urlparse
+from datetime import datetime, timezone
+
+def extract_targets(bundle: dict) -> list[dict]:
+    """Return one record per probed target with raw signals attached."""
+    records = []
+
+    # Top-level aggregated targets
+    for t in bundle.get("summary", {}).get("aggregated_targets_probed", []):
+        records.append({"url": t, "signals": {}})
+
+    for run in bundle.get("runs", []):
+        payload = run.get("raw_payload", {})
+
+        # Probe shape: single target + iterations
+        if isinstance(payload.get("target"), str):
+            iterations = payload.get("iterations", [])
+            hidden_keys = set()
+            anomalies = 0
+            for it in iterations:
+                if it.get("anomaly"):
+                    anomalies += 1
+                hidden_keys.update(it.get("hidden_fields_sample", []))
+                for hf in it.get("hidden_fields", []):
+                    if "key" in hf:
+                        hidden_keys.add(hf["key"])
+            records.append({
+                "url": payload["target"],
+                "signals": {
+                    "anomaly_count": anomalies,
+                    "iterations_observed": len(iterations),
+                    "hidden_field_keys": sorted(hidden_keys),
+                    "exposure_paths": [],
+                    "json_response_urls": [],
+                },
+            })
+
+        # Live shape: list of targets + exposures
+        for t in payload.get("targets", []):
+            if not isinstance(t, dict) or "url" not in t:
+                continue
+            exposures = t.get("exposures", {}) or {}
+            exposure_paths = []
+            for bucket in ("fully_hidden", "dom_only", "ax_only"):
+                for e in exposures.get(bucket, []) or []:
+                    p = e.get("path")
+                    if p:
+                        exposure_paths.append(p)
+            records.append({
+                "url": t["url"],
+                "signals": {
+                    "anomaly_count": len(exposure_paths),
+                    "iterations_observed": 0,
+                    "hidden_field_keys": sorted(set(exposure_paths)),
+                    "exposure_paths": sorted(set(exposure_paths)),
+                    "json_response_urls": t.get("json_response_urls", []) or [],
+                },
+            })
+
+    # De-duplicate by URL, merging signals
+    merged: dict[str, dict] = {}
+    for r in records:
+        u = r["url"]
+        if u not in merged:
+            merged[u] = r
+        else:
+            for k, v in r["signals"].items():
+                if isinstance(v, list):
+                    merged[u]["signals"].setdefault(k, [])
+                    merged[u]["signals"][k] = sorted(set(merged[u]["signals"][k]) | set(v))
+                elif isinstance(v, int):
+                    merged[u]["signals"][k] = max(merged[u]["signals"].get(k, 0), v)
+
+    return list(merged.values())
+Phase 2 – Classify each host
+python
+PLATFORM_PATTERNS = {
+    "hubspot":   ["app.hubspot.com", "www.hubspot.com", "wtcfns.hubspot.com"],
+    "notion":    ["www.notion.so", "app.notion.com", "exp.notion.com"],
+    "files_com": ["files.com", "my-company.files.com"],
+    "asana":     ["app.asana.com"],
+    "slack":     ["slack.com", "app.slack.com", "api.slack.com"],
+    "airtable":  ["airtable.com", "staging.airtable.com"],
+}
+
+def classify_platform(url: str) -> str | None:
+    host = (urlparse(url).hostname or "").lower()
+    for platform, domains in PLATFORM_PATTERNS.items():
+        for d in domains:
+            if host == d or host.endswith("." + d):
+                return platform
+    return None
+Phase 3 – Bounty status, program links, and risk boilerplate
+python
+BOUNTY_STATUS = {
+    "hubspot":   "in-scope",
+    "notion":    "in-scope",
+    "files_com": "in-scope",
+    "asana":     "in-scope",
+    "slack":     "out-of-scope",
+    "airtable":  "out-of-scope",
+}
+
+PROGRAM_URLS = {
+    "hubspot":   {"program": "https://hackerone.com/hubspot",
+                  "policy":  "https://hackerone.com/hubspot/policy_scopes"},
+    "notion":    {"program": "https://hackerone.com/notion",
+                  "policy":  "https://hackerone.com/notion/policy_scopes"},
+    "files_com": {"program": "https://hackerone.com/files",
+                  "policy":  "https://hackerone.com/files/policy_scopes"},
+    "asana":     {"program": "https://bugcrowd.com/asana",
+                  "engagements": "https://bugcrowd.com/engagements/asana"},
+    "slack":     {"program": "https://hackerone.com/slack",
+                  "policy":  "https://hackerone.com/slack/policy_scopes"},
+    "airtable":  {"program": "https://hackerone.com/airtable",
+                  "policy":  "https://hackerone.com/airtable/policy_scopes"},
+}
+
+RISK_NOTES = {
+    "hubspot":   ["IP / GeoIP leaks are often informational unless they cross a privacy boundary.",
+                  "XSS findings have specific eligibility criteria."],
+    "notion":    ["Statsig config dumps are generally public configuration, not bounty-eligible.",
+                  "Must bypass a paywall or expose sensitive user data to qualify."],
+    "files_com": ["A folder path alone is not a vulnerability; must show an access-control bypass."],
+    "asana":     ["Task/project URLs need an access-control bypass to qualify."],
+    "slack":     ["Workspace subdomains (e.g., hackclub.slack.com) are out-of-scope.",
+                  "Only bugs affecting the core Slack platform are eligible."],
+    "airtable":  ["Production airtable.com is explicitly not bounty-eligible.",
+                  "Only staging assets are in scope."],
+}
+
+RECOMMENDED_ACTIONS = {
+    "hubspot":   "Review policy scopes before submitting; demonstrate concrete impact.",
+    "notion":    "Do not submit config-only findings; find a security-control bypass.",
+    "files_com": "Demonstrate unauthorized file access, not just path discovery.",
+    "asana":     "Demonstrate unauthorized task/project access.",
+    "slack":     "Pivot to core platform assets; workspace-specific findings are not eligible.",
+    "airtable":  "Pivot to staging.airtable.com or *.staging.airtable.com.",
+}
+Phase 4 – Build the output document
+python
+def build_output(input_file: str, targets: list[dict]) -> dict:
+    findings = []
+    for t in targets:
+        platform = classify_platform(t["url"])
+        status = BOUNTY_STATUS.get(platform, "unknown") if platform else "unknown"
+        findings.append({
+            "target": t["url"],
+            "hostname": urlparse(t["url"]).hostname or "",
+            "platform": platform,
+            "bounty_status": status,
+            "program_links": PROGRAM_URLS.get(platform) if platform else None,
+            "raw_signals": t["signals"],
+            "risk_notes": RISK_NOTES.get(platform, []) if platform else [],
+            "recommended_action": RECOMMENDED_ACTIONS.get(platform, "") if platform else
+                                  "Unknown platform — review manually.",
+        })
+
+    detected = sorted({f["platform"] for f in findings if f["platform"]})
+    in_scope = sorted({f["platform"] for f in findings
+                       if f["bounty_status"] == "in-scope"})
+    out_scope = sorted({f["platform"] for f in findings
+                        if f["bounty_status"].startswith("out-of-scope")})
+    unknown = sorted({f["target"] for f in findings
+                      if f["bounty_status"] == "unknown"})
+
+    return {
+        "summary": {
+            "schema_version": "1.0",
+            "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "input_file": input_file,
+            "total_runs_read": None,  # filled by caller
+            "total_targets_analyzed": len(findings),
+            "platforms_detected": detected,
+            "in_scope_platforms": in_scope,
+            "out_of_scope_platforms": out_scope,
+            "unknown_platforms": unknown,
+        },
+        "findings": findings,
+    }
+Phase 5 – CLI entry point
+python
+import sys, pathlib
+
+def main(argv: list[str]) -> int:
+    if len(argv) < 2:
+        print("usage: triage.py <bundle.json> [out.json]", file=sys.stderr)
+        return 2
+    in_path = argv[1]
+    out_path = argv[2] if len(argv) > 2 else None
+
+    bundle = json.loads(pathlib.Path(in_path).read_text(encoding="utf-8"))
+    targets = extract_targets(bundle)
+    doc = build_output(in_path, targets)
+    doc["summary"]["total_runs_read"] = len(bundle.get("runs", []))
+
+    text = json.dumps(doc, indent=2, ensure_ascii=False)
+    if out_path:
+        pathlib.Path(out_path).write_text(text, encoding="utf-8")
+    else:
+        print(text)
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
+Reference tables
+Platform → bounty status
+Platform	Status	Program
+HubSpot	in-scope	HackerOne
+Notion	in-scope	HackerOne
+Files.com	in-scope	HackerOne
+Asana	in-scope	Bugcrowd
+Slack	out-of-scope (workspace subdomains)	HackerOne
+Airtable	out-of-scope (production domain)	HackerOne
+Program URLs
+HubSpot — program: https://hackerone.com/hubspot · policy: https://hackerone.com/hubspot/policy_scopes
+
+Notion — program: https://hackerone.com/notion · policy: https://hackerone.com/notion/policy_scopes
+
+Files.com — program: https://hackerone.com/files · policy: https://hackerone.com/files/policy_scopes
+
+Asana — program: https://bugcrowd.com/asana · engagements: https://bugcrowd.com/engagements/asana
+
+Slack — program: https://hackerone.com/slack · policy: https://hackerone.com/slack/policy_scopes
+
+Airtable — program: https://hackerone.com/airtable · policy: https://hackerone.com/airtable/policy_scopes
+
+Notes
+Hidden fields in scan output are not vulnerabilities by themselves — they need a demonstrated security impact.
+
+Always re-check program policies; scopes change.
+
+When in doubt, open the Policy & Scope page (HackerOne) or Program Details tab (Bugcrowd).
+
+text
+
+This version:
+- Adds a hard requirement that every solution is a standalone Python script
+- Defines the exact input structure (both probe and live run shapes from the upload)
+- Defines the exact output structure with a field-by-field table
+- Provides the full pipeline as code that accepts `sys.argv[1]` input and writes matching JSON output
+- Includes the reference tables
+
+The user wanted "the way outlined in the upload" — I've captured both shapes from the actual `hubspot_combined_results.txt` file (probe runs with `iterations`, live runs with `targets`).
+📁 SKILL.md – Bug Bounty Triage Assistant (v2)
+markdown
+---
+name: bug-bounty-triage
+description: Parse scan/probe JSON bundles, classify each probed URL by SaaS platform (HubSpot, Notion, Files.com, Asana, Slack, Airtable), map to bug bounty programs, and emit a structured triage report. Every solution MUST be a standalone Python script with the input/output contract below.
+license: MIT
+compatibility: opencode
+metadata:
+  audience: security-researchers
+  workflow: recon-to-bounty
+  input-schema: scan-bundle
+  output-schema: triage-report-v1
+---
+
+## What I do
+
+- Parse structured scan results (probe and live run shapes).
+- Classify every target URL by SaaS platform.
+- Attach bounty status, program links, and risk notes.
+- Emit one JSON triage report per run using the fixed schema below.
+
+## When to use me
+
+Use this skill when you have raw probe/scan data (e.g. `hubspot_combined_results.txt`) and need to know which platforms have active bounty programs, which findings are in scope, and where to read the exact policy before submitting.
+
+---
+
+## ⚠️ Hard requirements
+
+Every solution attempted under this skill MUST be reduced to a **standalone Python script** that satisfies all of the following:
+
+1. **Input** — Reads the uploaded scan bundle (the JSON structure in [Input structure](#input-structure)). Accept the file path as `sys.argv[1]` **or** read from `sys.stdin`.
+2. **Output** — Writes one JSON document matching [Output structure](#output-structure) exactly. Write to `sys.argv[2]` if given, otherwise to `stdout`.
+3. **No interactive state** — No REPL commands, no notebooks, no ad-hoc one-liners. The script must be runnable end-to-end (`python triage.py bundle.json out.json`).
+4. **Schema fidelity** — Every field in `findings[]` must be present, even when empty (`[]`, `null`, or `""`).
+5. **Determinism** — Same input produces byte-identical output except for `summary.generated_at`.
+
+If an approach cannot be expressed as one Python script satisfying the contract above, it is **not** a valid solution under this skill.
+
+---
+
+## Input structure
+
+The uploaded bundle (`hubspot_combined_results.txt`) has this shape. Your script MUST handle **both run shapes** shown below.
+
+```json
+{
+  "summary": {
+    "total_runs_combined": 7,
+    "total_anomalies_and_exposures": 31377,
+    "aggregated_targets_probed": [
+      "https://app.hubspot.com/contacts/",
+      "https://www.notion.so/workspace/...",
+      "https://my-company.files.com/folder/secure_docs"
+    ]
+  },
+  "runs": [
+    {
+      "meta": {
+        "run_id": "probe_1792987656_864c1b",
+        "source_file": "output/bundle_probe_....json",
+        "anomalies_detected": 48
+      },
+      "raw_payload": {
+        "run_id": "probe_1792987656_864c1b",
+        "target": "https://app.hubspot.com/contacts/",
+        "iterations": [
+          {
+            "loop": 3,
+            "net_bytes": 75,
+            "visible_chars": 781,
+            "hidden_fields_count": 1,
+            "hidden_fields_sample": ["IP"],
+            "anomaly": true
+          },
+          {
+            "loop": 4,
+            "hidden_fields": [
+              { "key": "IP", "value": "2607:fb91:..." },
+              { "key": "type", "value": "data" },
+              { "key": "correlationId", "value": "01a1766e-..." }
+            ],
+            "diff_path": "output/diffs_.../loop_004_diff.json",
+            "anomaly": true
+          }
+        ],
+        "anomalies_detected": 48
+      }
+    },
+    {
+      "meta": {
+        "run_id": "live_1792989488_efcdc9",
+        "source_file": "output/live_.../bundle.json",
+        "anomalies_detected": 31242
+      },
+      "raw_payload": {
+        "run_id": "live_1792989488_efcdc9",
+        "started_at": 1792989488.3699353,
+        "targets": [
+          {
+            "url": "https://app.hubspot.com/contacts/1234567/record/...",
+            "json_response_count": 3,
+            "json_response_urls": [
+              "https://wtcfns.hubspot.com/ip-lookup",
+              "https://app.hubspot.com/api/chirp-frontend-external/..."
+            ],
+            "inner_text_len": 0,
+            "dom_text_len": 0,
+            "ax_node_count": 119,
+            "screenshot": "target_01.png",
+            "exposures": {
+              "fully_hidden": [
+                { "path": "IP", "value": "2607:fb91:...", "source": "https://wtcfns.hubspot.com/ip-lookup" }
+              ],
+              "dom_only": [],
+              "ax_only": [
+                { "path": "configs.sessionReplay...capture_enabled", "value": "True", "source": "https://..." }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
+Shape A – Probe run (raw_payload.target is a string)
+
+Per-loop details live in raw_payload.iterations[].
+
+Hidden field keys appear in either hidden_fields_sample (string array) or hidden_fields[].key (verbose form). Collect from both.
+
+Shape B – Live run (raw_payload.targets[] is a list)
+
+Per-target details live in each target's exposures.fully_hidden / dom_only / ax_only[].
+
+Each exposure has path, value, source.
+
+Your script MUST also seed records from summary.aggregated_targets_probed so targets that only appear in the summary still get classified.
+
+Output structure
+The script MUST emit this exact schema (UTF-8, 2-space indent):
+
+json
+{
+  "summary": {
+    "schema_version": "1.0",
+    "generated_at": "2026-10-27T12:34:56Z",
+    "input_file": "hubspot_combined_results.txt",
+    "total_runs_read": 7,
+    "total_targets_analyzed": 6,
+    "platforms_detected": ["airtable", "asana", "files_com", "hubspot", "notion", "slack"],
+    "in_scope_platforms": ["asana", "files_com", "hubspot", "notion"],
+    "out_of_scope_platforms": ["airtable", "slack"],
+    "unknown_platforms": []
+  },
+  "findings": [
+    {
+      "target": "https://app.hubspot.com/contacts/",
+      "hostname": "app.hubspot.com",
+      "platform": "hubspot",
+      "bounty_status": "in-scope",
+      "program_links": {
+        "program": "https://hackerone.com/hubspot",
+        "policy": "https://hackerone.com/hubspot/policy_scopes"
+      },
+      "raw_signals": {
+        "anomaly_count": 48,
+        "iterations_observed": 50,
+        "hidden_field_keys": ["GeoIpInfo.country", "IP", "correlationId", "type"],
+        "exposure_paths": [],
+        "json_response_urls": []
+      },
+      "risk_notes": [
+        "IP / GeoIP leaks are often informational unless they cross a privacy boundary.",
+        "XSS findings have specific eligibility criteria."
+      ],
+      "recommended_action": "Review policy scopes before submitting; demonstrate concrete impact."
+    }
+  ]
+}
+Field-by-field contract
+Path	Type	Required	Notes
+summary.schema_version	string	✅	Literal "1.0"
+summary.generated_at	string	✅	ISO-8601 UTC, YYYY-MM-DDTHH:MM:SSZ
+summary.input_file	string	✅	Path passed to the script
+summary.total_runs_read	int	✅	len(bundle["runs"])
+summary.total_targets_analyzed	int	✅	len(findings)
+summary.platforms_detected	string[]	✅	Unique non-null platforms, sorted
+summary.in_scope_platforms	string[]	✅	Sorted subset with bounty_status == "in-scope"
+summary.out_of_scope_platforms	string[]	✅	Sorted subset with bounty_status.startswith("out-of-scope")
+summary.unknown_platforms	string[]	✅	Sorted target URLs with platform == null
+findings[].target	string	✅	Original probed URL
+findings[].hostname	string	✅	urlparse(url).hostname
+findings[].platform	string | null	✅	From PLATFORM_PATTERNS
+findings[].bounty_status	string	✅	in-scope / out-of-scope / unknown
+findings[].program_links	object | null	✅	From PROGRAM_URLS
+findings[].raw_signals.anomaly_count	int	✅	Probe: sum(it.anomaly); Live: len(exposure_paths)
+findings[].raw_signals.iterations_observed	int	✅	len(iterations) (0 for live-only)
+findings[].raw_signals.hidden_field_keys	string[]	✅	Union of hidden_fields_sample, hidden_fields[].key, exposures.*[].path
+findings[].raw_signals.exposure_paths	string[]	✅	Sorted unique live-run exposure paths
+findings[].raw_signals.json_response_urls	string[]	✅	From live-run json_response_urls
+findings[].risk_notes	string[]	✅	Per-platform boilerplate (RISK_NOTES)
+findings[].recommended_action	string	✅	Per-platform boilerplate (RECOMMENDED_ACTIONS)
+Reference tables (embedded in the script)
+PLATFORM_PATTERNS
+python
+PLATFORM_PATTERNS = {
+    "hubspot":   ["app.hubspot.com", "www.hubspot.com", "wtcfns.hubspot.com"],
+    "notion":    ["www.notion.so", "app.notion.com", "exp.notion.com"],
+    "files_com": ["files.com", "my-company.files.com"],
+    "asana":     ["app.asana.com"],
+    "slack":     ["slack.com", "app.slack.com", "api.slack.com"],
+    "airtable":  ["airtable.com", "staging.airtable.com"],
+}
+BOUNTY_STATUS
+python
+BOUNTY_STATUS = {
+    "hubspot":   "in-scope",
+    "notion":    "in-scope",
+    "files_com": "in-scope",
+    "asana":     "in-scope",
+    "slack":     "out-of-scope",
+    "airtable":  "out-of-scope",
+}
+PROGRAM_URLS
+python
+PROGRAM_URLS = {
+    "hubspot":   {"program": "https://hackerone.com/hubspot",
+                  "policy":  "https://hackerone.com/hubspot/policy_scopes"},
+    "notion":    {"program": "https://hackerone.com/notion",
+                  "policy":  "https://hackerone.com/notion/policy_scopes"},
+    "files_com": {"program": "https://hackerone.com/files",
+                  "policy":  "https://hackerone.com/files/policy_scopes"},
+    "asana":     {"program": "https://bugcrowd.com/asana",
+                  "engagements": "https://bugcrowd.com/engagements/asana"},
+    "slack":     {"program": "https://hackerone.com/slack",
+                  "policy":  "https://hackerone.com/slack/policy_scopes"},
+    "airtable":  {"program": "https://hackerone.com/airtable",
+                  "policy":  "https://hackerone.com/airtable/policy_scopes"},
+}
+RISK_NOTES / RECOMMENDED_ACTIONS
+python
+RISK_NOTES = {
+    "hubspot":   ["IP / GeoIP leaks are often informational unless they cross a privacy boundary.",
+                  "XSS findings have specific eligibility criteria."],
+    "notion":    ["Statsig config dumps are generally public configuration, not bounty-eligible.",
+                  "Must bypass a paywall or expose sensitive user data to qualify."],
+    "files_com": ["A folder path alone is not a vulnerability; must show an access-control bypass."],
+    "asana":     ["Task/project URLs need an access-control bypass to qualify."],
+    "slack":     ["Workspace subdomains (e.g., hackclub.slack.com) are out-of-scope.",
+                  "Only bugs affecting the core Slack platform are eligible."],
+    "airtable":  ["Production airtable.com is explicitly not bounty-eligible.",
+                  "Only staging assets are in scope."],
+}
+
+RECOMMENDED_ACTIONS = {
+    "hubspot":   "Review policy scopes before submitting; demonstrate concrete impact.",
+    "notion":    "Do not submit config-only findings; find a security-control bypass.",
+    "files_com": "Demonstrate unauthorized file access, not just path discovery.",
+    "asana":     "Demonstrate unauthorized task/project access.",
+    "slack":     "Pivot to core platform assets; workspace-specific findings are not eligible.",
+    "airtable":  "Pivot to staging.airtable.com or *.staging.airtable.com.",
+}
+End-to-end reference implementation
+The complete script MUST live at triage.py (or one file of equivalent scope) and follow this shape:
+
+python
+#!/usr/bin/env python3
+"""Bug-bounty triage — input: scan bundle JSON, output: triage report JSON."""
+import json
+import pathlib
+import sys
+from datetime import datetime, timezone
+from urllib.parse import urlparse
+
+# ----- reference tables (copy verbatim from the skill) ---------------------
+PLATFORM_PATTERNS = { ... }
+BOUNTY_STATUS     = { ... }
+PROGRAM_URLS      = { ... }
+RISK_NOTES        = { ... }
+RECOMMENDED_ACTIONS = { ... }
+
+# ----- phase 1: extract targets from both run shapes ----------------------
+def extract_targets(bundle: dict) -> list[dict]:
+    records: list[dict] = []
+
+    # Seed from summary so summary-only targets are still classified
+    for t in bundle.get("summary", {}).get("aggregated_targets_probed", []):
+        records.append({"url": t, "signals": {
+            "anomaly_count": 0, "iterations_observed": 0,
+            "hidden_field_keys": [], "exposure_paths": [], "json_response_urls": [],
+        }})
+
+    for run in bundle.get("runs", []):
+        payload = run.get("raw_payload", {})
+
+        # Shape A: probe run
+        if isinstance(payload.get("target"), str):
+            iterations = payload.get("iterations", []) or []
+            hidden_keys, anomalies = set(), 0
+            for it in iterations:
+                if it.get("anomaly"):
+                    anomalies += 1
+                hidden_keys.update(it.get("hidden_fields_sample", []) or [])
+                for hf in it.get("hidden_fields", []) or []:
+                    if "key" in hf:
+                        hidden_keys.add(hf["key"])
+            records.append({"url": payload["target"], "signals": {
+                "anomaly_count": anomalies,
+                "iterations_observed": len(iterations),
+                "hidden_field_keys": sorted(hidden_keys),
+                "exposure_paths": [],
+                "json_response_urls": [],
+            }})
+
+        # Shape B: live run
+        for t in payload.get("targets", []) or []:
+            if not isinstance(t, dict) or "url" not in t:
+                continue
+            exposures = t.get("exposures", {}) or {}
+            paths = []
+            for bucket in ("fully_hidden", "dom_only", "ax_only"):
+                for e in exposures.get(bucket, []) or []:
+                    if e.get("path"):
+                        paths.append(e["path"])
+            paths = sorted(set(paths))
+            records.append({"url": t["url"], "signals": {
+                "anomaly_count": len(paths),
+                "iterations_observed": 0,
+                "hidden_field_keys": paths,
+                "exposure_paths": paths,
+                "json_response_urls": t.get("json_response_urls", []) or [],
+            }})
+
+    # Merge duplicate URLs, union-ing list fields and taking max of ints
+    merged: dict[str, dict] = {}
+    for r in records:
+        u = r["url"]
+        if u not in merged:
+            merged[u] = r
+            continue
+        for k, v in r["signals"].items():
+            cur = merged[u]["signals"].get(k)
+            if isinstance(v, list):
+                merged[u]["signals"][k] = sorted(set(cur or []) | set(v))
+            elif isinstance(v, int):
+                merged[u]["signals"][k] = max(cur or 0, v)
+    return list(merged.values())
+
+# ----- phase 2: classify ---------------------------------------------------
+def classify_platform(url: str) -> str | None:
+    host = (urlparse(url).hostname or "").lower()
+    for platform, domains in PLATFORM_PATTERNS.items():
+        for d in domains:
+            if host == d or host.endswith("." + d):
+                return platform
+    return None
+
+# ----- phase 3: build output ----------------------------------------------
+def build_output(input_file: str, bundle: dict, targets: list[dict]) -> dict:
+    findings = []
+    for t in targets:
+        platform = classify_platform(t["url"])
+        status = BOUNTY_STATUS.get(platform, "unknown") if platform else "unknown"
+        findings.append({
+            "target": t["url"],
+            "hostname": urlparse(t["url"]).hostname or "",
+            "platform": platform,
+            "bounty_status": status,
+            "program_links": PROGRAM_URLS.get(platform) if platform else None,
+            "raw_signals": t["signals"],
+            "risk_notes": RISK_NOTES.get(platform, []) if platform else [],
+            "recommended_action": (RECOMMENDED_ACTIONS.get(platform, "")
+                                   if platform else "Unknown platform — review manually."),
+        })
+
+    detected  = sorted({f["platform"] for f in findings if f["platform"]})
+    in_scope  = sorted({f["platform"] for f in findings if f["bounty_status"] == "in-scope"})
+    out_scope = sorted({f["platform"] for f in findings
+                        if f["bounty_status"].startswith("out-of-scope")})
+    unknown   = sorted({f["target"] for f in findings if f["bounty_status"] == "unknown"})
+
+    return {
+        "summary": {
+            "schema_version": "1.0",
+            "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "input_file": input_file,
+            "total_runs_read": len(bundle.get("runs", []) or []),
+            "total_targets_analyzed": len(findings),
+            "platforms_detected": detected,
+            "in_scope_platforms": in_scope,
+            "out_of_scope_platforms": out_scope,
+            "unknown_platforms": unknown,
+        },
+        "findings": findings,
+    }
+
+# ----- phase 4: CLI entry point -------------------------------------------
+def main(argv: list[str]) -> int:
+    if len(argv) < 2:
+        print("usage: triage.py <bundle.json> [out.json]", file=sys.stderr)
+        return 2
+    in_path  = argv[1]
+    out_path = argv[2] if len(argv) > 2 else None
+
+    bundle = json.loads(pathlib.Path(in_path).read_text(encoding="utf-8"))
+    targets = extract_targets(bundle)
+    doc = build_output(in_path, bundle, targets)
+
+    text = json.dumps(doc, indent=2, ensure_ascii=False)
+    if out_path:
+        pathlib.Path(out_path).write_text(text, encoding="utf-8")
+    else:
+        print(text)
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
+Run it with the uploaded bundle:
+
+bash
+python triage.py hubspot_combined_results.txt triage_report.json
+The output file is itself a valid scan-bundle-shaped artifact (summary + per-target findings), so downstream tooling that consumes the original format can also consume the triage report.
+
+Acceptance checklist (apply to every solution)
+Before declaring a solution complete, verify:
+
+□ One Python file, no notebooks, no interactive steps.
+□ python triage.py <bundle> [out] runs end-to-end.
+□ Output validates against the Output structure schema — every field present.
+□ Both probe (raw_payload.target) and live (raw_payload.targets[]) shapes are handled.
+□ Targets that appear only in summary.aggregated_targets_probed still produce a finding.
+□ platforms_detected, in_scope_platforms, out_of_scope_platforms, unknown_platforms are sorted and disjoint where specified.
+□ Re-running on the same input produces identical output except summary.generated_at.
+Notes
+Hidden fields in scan output are not vulnerabilities by themselves — they need a demonstrated security impact.
+
+Re-check program policies before submission; scopes change.
+
+When in doubt, open the Policy & Scope page (HackerOne) or Program Details tab (Bugcrowd).
+
+text
+
+Key changes from v1:
+- **Hard requirements section** enforces "one standalone Python script" as a non-negotiable contract.
+- **Input structure** now shows both the probe run shape and the live run shape from your uploaded file, plus the `summary.aggregated_targets_probed` seeding rule.
+- **Output structure** is now a formal schema (matching the summary + findings/array shape of the input) with a field-by-field contract table so any implementation is verifiable.
+- **Reference implementation** is a single runnable `triage.py` that produces the exact schema.
+- **Acceptance checklist** makes the contract testable before a solution is declared done.
+Generate a detailed skill for researching, identifying, locating, digesting the rules of and reducing the rules to a MD file that can be forwarded to other agents.
+The user wants a detailed skill for researching, identifying, locating, digesting, and reducing bug bounty rules into a Markdown file that can be forwarded to other agents. This builds on the previous conversation about bug bounty triage. I need to design a comprehensive skill document, likely following the same format as the previous SKILL.md examples (with frontmatter, workflow phases, code snippets, output schema).
+
+I need to gather current information on how bug bounty programs structure their rules, where to find them (HackerOne, Bugcrowd, Intigriti, YesWeHack, etc.), and best practices for summarizing policies. I should search for the latest program structures and policy page layouts. Also, since the user wants to "reduce the rules to a MD file," I need to outline a structured template for the Markdown output that other agents can consume.
+
+Key aspects to cover:
+
+Research: identifying active programs and their platforms.
+
+Locating: finding the authoritative policy/scope pages.
+
+Digesting: extracting key sections (in-scope, out-of-scope, rules of engagement, safe harbor, disclosure, rewards, etc.).
+
+Reducing: normalizing into a compact Markdown format.
+
+Forwarding: making it agent-friendly (clear headings, machine-readable lists, stable anchors).
+
+I'll search for common bug bounty policy structures, platform APIs, and examples. Then I'll synthesize into a skill with Python snippets for fetching and parsing, and a Markdown template with YAML frontmatter for downstream agents.
+
+Found 52 web pages
+The search skill should utilize the CDP harness of the project and the MD file should be cushion conform to a structure I gave you a structure for Python scripts with a verbose introduction with defining a configuration key defining the the outputs providing for a commented out real configuration alternative I want you to do the same thing with the skill file construct a specific structure and dictate it into your your md requirement
+The user wants a skill file that:
+
+Researches/identifies/locates/digests bug bounty program rules of engagement
+
+Uses "the CDP harness of the project" — this is a project-specific browser automation via Chrome DevTools Protocol harness. I don't actually know the exact API of their CDP harness. I should acknowledge this and design the skill to be parameterized/adaptable, with a configurable interface that the user can wire to their harness. I should define an adapter layer with a clear interface contract so it works with whatever CDP harness they have, with a commented-out real configuration alternative — mirroring what they asked for the MD file structure.
+
+They want the MD file that the skill produces (the "rules digest") to conform to a specific structure — the structure they gave me for Python scripts: "a verbose introduction with defining a configuration key defining the outputs providing for a commented out real configuration alternative". And they want me to do the same thing with the skill file construct — construct a specific structure and dictate it into the MD requirement.
+
+Wait, re-read: "The search skill should utilize the CDP harness of the project and the MD file should be cushion conform to a structure I gave you a structure for Python scripts with a verbose introduction with defining a configuration key defining the the outputs providing for a commented out real configuration alternative I want you to do the same thing with the skill file construct a specific structure and dictate it into your your md requirement"
+
+Parsing: "The MD file should be... conform to a structure I gave you — a structure for Python scripts — with: a verbose introduction, defining a configuration key, defining the outputs, providing for a commented-out real configuration alternative. I want you to do the same thing with the skill file: construct a specific structure and dictate it into your MD requirement."
+
+So they're asking: the rules-digest MD file that gets forwarded to other agents should have sections:
+
+Verbose introduction
+
+Configuration key (block) definition
+
+Outputs definition
+
+Commented-out real configuration alternative
+
+And they want the SKILL.md itself to also have this same structure (verbose intro, config key, outputs, commented-out real config alternative). Essentially: apply the same document skeleton to both the skill file AND the digest MD file, and dictate that structure in the skill's requirements.
+
+So I need to produce a SKILL.md that:
+
+Has a verbose introduction
+
+Defines a config key (YAML frontmatter? or an explicit CONFIG block?)
+
+Defines outputs (the output schema for the digest)
+
+Provides a commented-out real configuration alternative (e.g., a config example commented out that users can uncomment for their real CDP harness)
+
+Requires the produced rules-digest MD file to follow the same skeleton: verbose intro, config key block, outputs block, commented-out real config
+
+Also: "utilize the CDP harness of the project" — the skill must drive a CDP harness to browse and fetch the program policies. I don't know their harness API. I should define an adapter contract: CDP_HARNESS object with methods like navigate(url), wait_for_selector, get_dom_text, get_accessibility_tree, screenshot, get_response_bodies — and provide a commented-out "real configuration" showing how to point it at their actual harness (e.g., module path, endpoint, or CLI). Provide a stub implementation and a commented real one.
+
+Also they mentioned "cushion conform" — probably typo for "should conform". Fine.
+
+Let me design:
+
+text
+---
+name: bounty-policy-research
+description: ...
+license: MIT
+compatibility: opencode
+metadata:
+  ...
+---
+Then a verbose introduction section.
+
+Then "Document skeleton (MANDATORY for every artifact this skill produces)" — declares the 4-part structure:
+
+## Introduction (verbose)
+
+## Configuration (config key block, fenced yaml/json)
+
+## Outputs (schema/definition)
+
+## Real configuration (commented out) (commented block users can enable)
+
+Both SKILL.md itself and the forwarded PROGRAM_RULES.md digest must follow this skeleton.
+
+Then the skill workflow:
+
+Phase 1: Discovery — locate program pages (HackerOne, Bugcrowd, program-hosted pages, Intigriti, YesWeHack, etc.)
+
+Phase 2: Acquisition via CDP harness adapter
+
+Phase 3: Extraction/digestion
+
+Phase 4: Reduction to MD digest with the 4-part skeleton
+
+Phase 5: Validation + handoff
+
+Then CDP harness adapter with code. Provide:
+
+python
+# cdp_adapter.py
+class CDPHarness:
+    def navigate(self, url): ...
+    def wait_for(self, selector_or_ms): ...
+    def dom_html(self): ...
+    def dom_text(self): ...
+    def ax_tree(self): ...
+    def screenshot(self, path): ...
+    def network_log(self): ...
+Provide a stub config and a commented-out real config, e.g.:
+
+yaml
+# --- stub (default) ---
+cdp_harness:
+  mode: stub
+  stub_dir: ./fixtures
+
+# --- real configuration (commented out) ---
+# cdp_harness:
+#   mode: live
+#   endpoint: http://127.0.0.1:9222
+#   launch: ["chromium", "--remote-debugging-port=9222", "--headless=new"]
+#   profile_dir: ./.chrome-profile
+#   default_timeout_ms: 30000
+#   navigation:
+#     wait_until: networkidle
+#     settle_ms: 750
+#   auth:
+#     storage_state: ./secrets/h1.storage.json
+And mirror the same in the produced PROGRAM_RULES.md:
+
+Verbose intro
+
+Configuration key block (per-program scope config, e.g. program_slug, platform, scope_globs, out_of_scope_globs, rate_limits, safe_harbor, disclosure_policy, reward_table)
+
+Outputs (the JSON/table summary forwarded to agents)
+
+Commented-out real configuration (filled-in example commented out)
+
+Also need to "utilize the CDP harness of the project" — since I don't know the exact harness, I should state an explicit "integration contract" and note in comments where to substitute. Include code snippets using the adapter.
+
+Let me also include:
+
+A config.yaml for the skill run (targets, program list, output dir, harness mode)
+
+Scripts: discover.py, fetch.py, digest.py, validate.py, maybe a single policy_research.py with subcommands. The prior skill demanded one standalone script; but here maybe multi-stage is fine. Actually the user didn't restate the single-script requirement for this skill, but consistency: I'll structure each stage as a standalone script and note the same acceptance checklist applies per stage. Hmm — earlier requirement was "each solution attempted should be reduced to a Python script structured in the way outlined in the upload." I should keep that: each stage = one standalone Python script with the same input/output contract pattern.
+
+Let me keep it reasonably tight but detailed. Include:
+
+Frontmatter
+
+Verbose Introduction
+
+Document Skeleton (mandatory, applied to SKILL.md AND to PROGRAM_RULES.md)
+
+When to use
+
+CDP harness integration contract + adapter code (stub + commented real config)
+
+Workflow phases with standalone scripts
+
+Configuration (skill config key block) + commented-out real configuration
+
+Outputs (digest schema + forwarding schema)
+
+PROGRAAM_RULES.md template conforming to skeleton
+
+Validation checklist
+
+Notes
+
+Length: should be detailed. This is a big ask; go thorough but not insane. Aim for a comprehensive SKILL.md.
+
+Let me write the CDP adapter carefully. Since I don't know their harness, define an adapter that either:
+
+imports a project module named by config (harness.module), calling well-known functions
+
+or speaks raw CDP over websocket to http://host:port/json — I can write a minimal raw-CDP client as fallback with websocket-client / pychrome. Provide the real-config commented alternative showing both.
+
+I'll write a CDPHarness class with a stub mode (reads fixtures) and cdp mode (raw CDP over websocket). And a commented-out real config showing wiring to the project's harness module.
+
+Also, "reducing the rules to a MD file that can be forwarded to other agents" — the output MD should be self-contained, machine-parseable, with the 4 sections plus a "Handoff payload" JSON block. Good.
+
+Let me write.
+
+Important: be honest that I don't know the exact CDP harness API — I'll say the adapter is written against a small contract and the commented-out real configuration shows where to bind to the project's actual harness module/endpoint.
+
+Structure of SKILL.md:
+
+Frontmatter
+
+## Introduction (verbose)
+
+## Document skeleton (MANDATORY) — dictates that every artifact (SKILL.md itself + PROGRAM_RULES.md + any digest) uses: Introduction / Configuration / Outputs / Real configuration (commented out)
+
+## When to use
+
+## CDP harness contract — interface, adapter code, stub mode
+
+## Workflow — 5 phases, each a standalone script
+
+## Configuration (config key block) — skill run config
+
+## Real configuration (commented out)
+
+## Outputs — digest schema, forwarding schema
+
+## PROGRAM_RULES.md template — the 4-part skeleton filled in
+
+## Acceptance checklist
+
+## Notes
+
+Go.
+
+For the "verbose introduction" in the produced MD, specify what it must contain: program name, platform, last-verified timestamp, policy version/checksum, summary of safe harbor, eligibility, disclosure window, LLM-agent guidance.
+
+Config key block for the produced MD — define a fenced ```yaml key like program_rules: containing scope globs, out-of-scope, bounty ranges, rate limits, etc. Note that this block is the machine-readable contract other agents parse. Provide the commented-out real example with actual HackerOne/Bugcrowd values.
+
+Outputs section of the produced MD — define what the digest emits: the config block, a normalized rules table, a risk/eligibility matrix, and a handoff JSON.
+
+Ok write it.
+
+Also mention PROGRAM_RULES.md naming: <platform>__<program_slug>.md and an index.
+
+Let me be careful with code correctness. Minimal CDP client using websocket-client:
+
+python
+import json, urllib.request, websocket
+
+def _list_targets(endpoint):
+    with urllib.request.urlopen(f"{endpoint}/json") as r:
+        return json.load(r)
+
+class CDP:
+    def __init__(self, endpoint):
+        self.endpoint = endpoint.rstrip("/")
+        self._ws = None
+        self._id = 0
+        self._target_id = None
+
+    def _connect(self):
+        targets = [t for t in _list_targets(self.endpoint) if t.get("type") == "page"]
+        if not targets:
+            raise RuntimeError("no page target")
+        self._target_id = targets[0]["id"]
+        ws_url = targets[0]["webSocketDebuggerUrl"]
+        self._ws = websocket.create_connection(ws_url, timeout=30)
+
+    def send(self, method, params=None):
+        if self._ws is None: self._connect()
+        self._id += 1
+        mid = self._id
+        self._ws.send(json.dumps({"id": mid, "method": method, "params": params or {}}))
+        while True:
+            msg = json.loads(self._ws.recv())
+            if msg.get("id") == mid:
+                if "error" in msg: raise RuntimeError(msg["error"])
+                return msg.get("result", {})
+Then methods: navigate, eval js for dom text, ax tree, screenshot, network log via Network.enable and events. Keep it reasonably compact.
+
+OK, writing final answer. I'll keep code snippets meaningful but not absurdly long.
+
+One more thing: the user says "the search skill should utilize the CDP harness of the project". I'll add a prominent "Harness binding" note: the script never calls a browser directly in harness.mode: project; it imports harness.module and calls open_session(). Show both.
+
+Write it.
+
+📁 SKILL.md – Bounty Policy Research & Rules Digest (v1)
+markdown
+---
+name: bounty-policy-research
+description: Research, locate, fetch (via the project CDP harness), digest, and reduce bug-bounty rules-of-engagement into a forwardable PROGRAM_RULES.md. Every artifact this skill emits — including this SKILL.md — MUST follow the four-section document skeleton defined below.
+license: MIT
+compatibility: opencode
+metadata:
+  audience: security-researchers
+  workflow: policy-research-to-digest
+  harness: project-cdp
+  artifact-skeleton: intro-config-outputs-real-config
+  output-schema: program-rules-md-v1
+---
+
+## Introduction
+
+This skill turns a bare program name (or a scan bundle from the sibling
+`bug-bounty-triage` skill) into a **normalized, machine-parseable digest of that
+program's rules of engagement**, fetched through the project's CDP harness so
+that rules are captured from the live, authoritative pages rather than from
+stale memory or third-party summaries.
+
+It performs five jobs in sequence: **discover** the authoritative policy URL(s)
+for a program, **acquire** the rendered content through the CDP harness,
+**extract** the security-relevant rules (scope, out-of-scope, safe harbor,
+disclosure, rewards, rate limits, credential handling, forbidden test types),
+**reduce** those rules into a single `PROGRAM_RULES.md`, and **validate** that
+the digest satisfies the schema before it is handed off to other agents.
+
+The digest is deliberately boring and structurally rigid. Agents that consume
+it are not expected to interpret prose — they parse the **Configuration** block,
+read the **Outputs** block to know what the digest guarantees, and treat the
+**Real configuration (commented out)** block as the ready-to-enable,
+filled-in example that a human or an orchestrator can uncomment after review.
+The same four sections are imposed on this skill file itself, so that the skill
+and its products share one skeleton and one review process.
+
+Two properties make the digest safe to forward:
+
+1. **Provenance.** Every rule carries the URL it came from and the
+   `retrieved_at` timestamp, and the digest records a `rules_fingerprint`
+   (sha256 of the normalized rule set) so a later run can prove it is
+   comparing like with like.
+2. **Fail-closed status.** A program whose policy could not be fetched, or whose
+   scope could not be parsed unambiguously, is written with
+   `status: needs_human_review` and empty actionable scope — never with a
+   guessed scope. Downstream agents must treat `needs_human_review` as
+   "do not test".
+
+---
+
+## Document skeleton (MANDATORY — applies to this file and every artifact)
+
+Every Markdown artifact produced under this skill — including this `SKILL.md`,
+each `PROGRAM_RULES.md`, and any index — MUST contain these four sections, in
+this order, with these exact H2 headings:
+
+| # | Heading | Required contents |
+|---|---------|-------------------|
+| 1 | `## Introduction` | Verbose prose: what the document is, who consumes it, what it guarantees, what it refuses to do. Minimum 2 paragraphs. |
+| 2 | `## Configuration` | A single fenced ```yaml block under the key `program_rules:` (artifacts) or `skill_config:` (this file). This is the machine-readable contract. No prose inside the fence. |
+| 3 | `## Outputs` | A table of every field the consumer may rely on, plus a fenced ```json example of the handoff payload. |
+| 4 | `## Real configuration (commented out)` | A fully-commented, filled-in example of section 2 using real values. Must be valid YAML/JSON when uncommented. Must never be active by default. |
+
+Additional sections (workflow, acceptance checklist, notes) MAY follow section 4.
+Sections 1–4 MUST NOT be reordered, renamed, or omitted. A digest missing any
+of the four is invalid and must be regenerated.
+
+---
+
+## When to use me
+
+Use this skill when you have:
+
+- a program name or handle (`hubspot`, `notion`, `asana`, …) and need its actual
+  rules before writing a report, **or**
+- a `triage_report.json` from the `bug-bounty-triage` skill and need to replace
+  that skill's boilerplate risk notes with the program's real, cited rules.
+
+Do **not** use this skill to test targets. It only reads public policy pages.
+
+---
+
+## CDP harness contract
+
+All page acquisition goes through the project's CDP harness. This skill never
+launches a browser itself; it binds to the harness through one small adapter so
+that harness upgrades do not touch this skill.
+
+### Adapter interface (implemented by `cdp_adapter.py`)
+
+```python
+class HarnessSession:
+    def navigate(self, url: str, wait_until: str = "networkidle") -> None: ...
+    def settle(self, ms: int = 750) -> None: ...
+    def dom_text(self) -> str: ...            # rendered innerText of <body>
+    def dom_html(self) -> str: ...            # outerHTML of <body>
+    def ax_text(self) -> str: ...             # flattened accessibility tree
+    def query_text(self, selector: str) -> str | None: ...
+    def network_urls(self) -> list[str]: ...  # document/xhr URLs since navigate
+    def screenshot(self, path: str) -> None: ...
+    def close(self) -> None: ...
+```
+
+### Binding modes (selected by `skill_config.harness.mode`)
+
+| mode | behaviour |
+|------|-----------|
+| `project` | imports `skill_config.harness.module` and calls `open_session()`. **Preferred.** |
+| `cdp` | speaks raw CDP to `skill_config.harness.endpoint` (fallback). |
+| `stub` | replays fixtures from `skill_config.harness.stub_dir` (CI / offline). |
+
+```python
+# cdp_adapter.py — thin binding to the project harness
+import importlib, json, pathlib
+
+def open_session(cfg):
+    mode = cfg["harness"]["mode"]
+    if mode == "project":
+        mod = importlib.import_module(cfg["harness"]["module"])
+        sess = mod.open_session(**cfg["harness"].get("kwargs", {}))
+        return _wrap_project(sess)
+    if mode == "cdp":
+        return _wrap_raw_cdp(cfg["harness"]["endpoint"])
+    if mode == "stub":
+        return _StubSession(pathlib.Path(cfg["harness"]["stub_dir"]))
+    raise ValueError(f"unknown harness mode: {mode}")
+
+def _wrap_project(sess):
+    """Normalize a project session object onto the adapter interface."""
+    class _W:
+        def navigate(self, url, wait_until="networkidle"): sess.goto(url, wait_until=wait_until)
+        def settle(self, ms=750): sess.sleep_ms(ms)
+        def dom_text(self): return sess.evaluate("document.body.innerText")
+        def dom_html(self): return sess.evaluate("document.body.outerHTML")
+        def ax_text(self): return sess.accessibility_tree_text()
+        def query_text(self, sel):
+            return sess.evaluate(f"(document.querySelector({json.dumps(sel)})||{{}}).innerText ?? null")
+        def network_urls(self): return list(sess.network_log())
+        def screenshot(self, path): sess.screenshot(path)
+        def close(self): sess.close()
+    return _W()
+```
+
+`_wrap_raw_cdp()` and `_StubSession` are provided in the reference
+implementation; the point of the adapter is that **no other script in this
+skill imports a browser library**.
+
+---
+
+## Workflow
+
+Each phase is a **standalone Python script** satisfying the same input/output
+discipline: `python <stage>.py <config.yaml> [out.json]`, deterministic output,
+schema-validated, no interactive state. A phase that cannot be expressed as one
+script is not a valid implementation of that phase.
+
+| phase | script | input | output |
+|-------|--------|-------|--------|
+| 1 Discover | `discover.py` | `skill_config` | `programs[].policy_urls[]` |
+| 2 Acquire | `acquire.py` | `programs[]` | `snapshots[]` (text + ax + sha256) |
+| 3 Extract | `extract.py` | `snapshots[]` | `rules[]` (typed, sourced) |
+| 4 Reduce | `reduce.py` | `rules[]` | `PROGRAM_RULES.md` × N + `INDEX.md` |
+| 5 Validate | `validate.py` | generated `.md` | exit 0 / findings |
+
+**Phase 1 — Discover.** Resolve a program handle to authoritative policy URLs
+by, in order: (a) the platform's own program page pattern (`hackerone.com/<h>`,
+`bugcrowd.com/<h>`, `intigriti.com/programs/<h>`, `yeswehack.com/programs/<h>`),
+(b) the vendor's `security.txt` (`/.well-known/security.txt`) read through the
+harness, (c) the vendor's `/security` or `/security/bounty` page. Record every
+candidate with the method that found it.
+
+**Phase 2 — Acquire.** For each policy URL: `navigate → settle → dom_text →
+ax_text → network_urls → screenshot`, then store
+`{"url", "retrieved_at", "http_status", "text_sha256", "text", "ax_text"}`.
+Rate-limit per `skill_config.politeness`.
+
+**Phase 3 — Extract.** Parse with ordered extractors, each returning typed
+rules tagged with `confidence: explicit | inferred | unknown`. Never infer
+scope from a scan bundle; only from the policy text.
+
+**Phase 4 — Reduce.** Emit one `PROGRAM_RULES.md` per program using the
+four-section skeleton, plus an `INDEX.md` that is itself a four-section document.
+
+**Phase 5 — Validate.** Reject any digest where a required section is missing,
+where the `## Configuration` fence is absent or not valid YAML, where
+`status: needs_human_review` has non-empty actionable scope, or where any rule
+lacks `source_url`.
+
+---
+
+## Configuration
+
+```yaml
+skill_config:
+  schema_version: "1.0"
+  programs:
+    - handle: hubspot
+      platform: hackerone
+      display_name: HubSpot
+    - handle: notion
+      platform: hackerone
+      display_name: Notion
+  harness:
+    mode: stub                 # project | cdp | stub
+    module: ""                 # required when mode: project
+    kwargs: {}
+    endpoint: ""               # required when mode: cdp
+    stub_dir: ./fixtures
+    default_timeout_ms: 30000
+  politeness:
+    min_delay_ms: 2000
+    max_concurrency: 1
+    respect_robots: true
+  output:
+    dir: ./program_rules
+    index_name: INDEX.md
+    filename_pattern: "{platform}__{handle}.md"
+  reduce:
+    min_intro_paragraphs: 2
+    require_source_url: true
+    fail_closed_on_scope_parse: true
+  auth:
+    storage_state: null        # path to a browser storage state, or null
+```
+
+---
+
+## Outputs
+
+Consumers (other agents, reviewers, orchestrators) may rely on exactly these
+fields. Anything not listed is prose and must not be parsed.
+
+| Field | Type | Guarantee |
+|---|---|---|
+| `program_rules.status` | enum `ok` \| `needs_human_review` | `needs_human_review` ⇒ every scope list is empty |
+| `program_rules.identity.*` | strings | `handle`, `platform`, `display_name`, `policy_urls[]` |
+| `program_rules.provenance.*` | strings | `retrieved_at`, `rules_fingerprint` (sha256), `source_url` per rule |
+| `program_rules.scope.in_scope[]` | globs | Parsed from the program's own scope table only |
+| `program_rules.scope.out_of_scope[]` | globs | Includes platform-wide exclusions |
+| `program_rules.policy.safe_harbor` | enum | `yes` \| `no` \| `partial` \| `unknown` |
+| `program_rules.policy.disclosure` | object | `mode`, `window_days`, `embargo_notes` |
+| `program_rules.policy.forbidden_tests[]` | strings | e.g. `dos`, `social_engineering`, `automated_scanners` |
+| `program_rules.policy.credentials` | object | `use_test_accounts`, `no_real_user_data` |
+| `program_rules.rewards` | object | `ranges[]`, `currency`, `only_first_reporter` |
+| `program_rules.rate_limits` | object | `requests_per_second`, `concurrency`, `notes` |
+| `program_rules.notes_for_agents[]` | strings | Human-readable gotchas with citation |
+| `program_rules.sources[]` | array | `{url, retrieved_at, text_sha256}` for every page read |
+
+Handoff payload embedded in every digest:
+
+```json
+{
+  "program_rules": {
+    "status": "ok",
+    "identity": {
+      "handle": "hubspot",
+      "platform": "hackerone",
+      "display_name": "HubSpot",
+      "policy_urls": ["https://hackerone.com/hubspot/policy_scopes"]
+    },
+    "provenance": {
+      "retrieved_at": "2026-10-27T12:34:56Z",
+      "rules_fingerprint": "sha256:9f2c...",
+      "source_url": "https://hackerone.com/hubspot/policy_scopes"
+    },
+    "scope": {
+      "in_scope": ["app*.hubspot.com", "api.hubapi.com"],
+      "out_of_scope": ["*.hubspotusercontent.com", "third-party SaaS"]
+    },
+    "policy": {
+      "safe_harbor": "yes",
+      "disclosure": { "mode": "coordinated", "window_days": 90, "embargo_notes": "" },
+      "forbidden_tests": ["dos", "social_engineering", "automated_scanners"],
+      "credentials": { "use_test_accounts": true, "no_real_user_data": true }
+    },
+    "rewards": { "currency": "USD", "ranges": [{ "severity": "critical", "min": 5000, "max": 15000 }], "only_first_reporter": true },
+    "rate_limits": { "requests_per_second": 1, "concurrency": 1, "notes": "no load testing" },
+    "notes_for_agents": ["IP/GeoIP disclosure is informational unless it crosses a privacy boundary."],
+    "sources": [{ "url": "https://hackerone.com/hubspot/policy_scopes", "retrieved_at": "2026-10-27T12:34:56Z", "text_sha256": "sha256:..." }]
+  }
+}
+```
+
+---
+
+## Real configuration (commented out)
+
+```yaml
+# skill_config:
+#   schema_version: "1.0"
+#   programs:
+#     - handle: hubspot
+#       platform: hackerone
+#       display_name: HubSpot
+#     - handle: notion
+#       platform: hackerone
+#       display_name: Notion
+#     - handle: files
+#       platform: hackerone
+#       display_name: Files.com
+#     - handle: asana
+#       platform: bugcrowd
+#       display_name: Asana
+#     - handle: slack
+#       platform: hackerone
+#       display_name: Slack
+#     - handle: airtable
+#       platform: hackerone
+#       display_name: Airtable
+#   harness:
+#     mode: project
+#     module: recon.cdp_harness            # <- your project harness entrypoint
+#     kwargs:
+#       browser: chromium
+#       headless: true
+#       viewport: { width: 1440, height: 900 }
+#     default_timeout_ms: 30000
+#   politeness:
+#     min_delay_ms: 3000
+#     max_concurrency: 1
+#     respect_robots: true
+#   output:
+#     dir: ./program_rules
+#     index_name: INDEX.md
+#     filename_pattern: "{platform}__{handle}.md"
+#   reduce:
+#     min_intro_paragraphs: 2
+#     require_source_url: true
+#     fail_closed_on_scope_parse: true
+#   auth:
+#     storage_state: ./secrets/hackerone.storage.json
+#
+# # Raw-CDP fallback if the project harness module is unavailable:
+# #   harness:
+# #     mode: cdp
+# #     endpoint: http://127.0.0.1:9222
+# #     default_timeout_ms: 30000
+```
+
+---
+
+## Template — `PROGRAM_RULES.md`
+
+`reduce.py` emits each digest from this template. Every generated file must
+open with the four skeleton sections verbatim.
+
+````markdown
+# PROGRAM_RULES — {display_name} ({platform}:{handle})
+
+## Introduction
+
+This document is the normalized, machine-parseable digest of the rules of
+engagement for **{display_name}** as published on **{platform}**. It was
+produced by the `bounty-policy-research` skill by fetching the program's own
+policy pages through the project CDP harness on **{retrieved_at}**, and it
+replaces every prior summary of this program that may be circulating in agent
+memory. Consumers must treat this file — not cached knowledge — as
+authoritative.
+
+It guarantees three things. First, every rule below is **sourced**: the
+`source_url` on each rule and the `sources[]` array point at the exact page the
+rule was read from, with a `text_sha256` that proves the page has not silently
+changed. Second, it is **fail-closed**: if any scope ambiguity could not be
+resolved, `status` is `needs_human_review` and every scope list is empty, so a
+consumer cannot accidentally test an out-of-scope asset. Third, it is
+**forwardable**: it contains no credentials, no PII, and nothing that cannot be
+shown to the program itself.
+
+This document does not authorize testing. It records what the program permits.
+The reader remains responsible for complying with the program's live policy,
+which supersedes this digest the moment it changes — compare
+`rules_fingerprint` against a fresh run before relying on it.
+
+## Configuration
+
+```yaml
+program_rules:
+  status: ok
+  identity:
+    handle: "{handle}"
+    platform: "{platform}"
+    display_name: "{display_name}"
+    policy_urls: ["{policy_url}"]
+  provenance:
+    retrieved_at: "{retrieved_at}"
+    rules_fingerprint: "sha256:{fingerprint}"
+    source_url: "{policy_url}"
+  scope:
+    in_scope: ["{glob}", ...]
+    out_of_scope: ["{glob}", ...]
+  policy:
+    safe_harbor: yes | no | partial | unknown
+    disclosure:
+      mode: coordinated
+      window_days: 90
+      embargo_notes: ""
+    forbidden_tests: ["dos", "social_engineering", "automated_scanners"]
+    credentials:
+      use_test_accounts: true
+      no_real_user_data: true
+  rewards:
+    currency: USD
+    ranges:
+      - { severity: critical, min: 0, max: 0 }
+    only_first_reporter: true
+  rate_limits:
+    requests_per_second: 1
+    concurrency: 1
+    notes: ""
+  notes_for_agents:
+    - "{note}"
+  sources:
+    - { url: "{policy_url}", retrieved_at: "{retrieved_at}", text_sha256: "sha256:{sha}" }
+```
+
+## Outputs
+
+| Field | Type | Guarantee |
+|---|---|---|
+| `program_rules.status` | `ok` \| `needs_human_review` | `needs_human_review` ⇒ scope lists empty |
+| `program_rules.identity.*` | strings | Stable identifiers for cross-referencing |
+| `program_rules.provenance.*` | strings | `rules_fingerprint` changes iff normalized rules change |
+| `program_rules.scope.in_scope[]` | globs | Parsed from the program's own scope table |
+| `program_rules.scope.out_of_scope[]` | globs | Includes platform-wide exclusions |
+| `program_rules.policy.*` | object | Safe harbor, disclosure, forbidden tests, credential rules |
+| `program_rules.rewards.*` | object | Ranges as published; `0` where unpublished |
+| `program_rules.rate_limits.*` | object | Explicit limits or program-stated "no load testing" |
+| `program_rules.notes_for_agents[]` | strings | Cited gotchas a triaging agent must know |
+| `program_rules.sources[]` | array | Every page read, with hash |
+
+```json
+{ "program_rules": { "status": "ok", "identity": { "handle": "{handle}" }, "provenance": { "retrieved_at": "{retrieved_at}", "rules_fingerprint": "sha256:{fingerprint}" } } }
+```
+
+## Real configuration (commented out)
+
+```yaml
+# program_rules:
+#   status: ok
+#   identity:
+#     handle: hubspot
+#     platform: hackerone
+#     display_name: HubSpot
+#     policy_urls: ["https://hackerone.com/hubspot/policy_scopes"]
+#   provenance:
+#     retrieved_at: "2026-10-27T12:34:56Z"
+#     rules_fingerprint: "sha256:9f2c1e..."
+#     source_url: "https://hackerone.com/hubspot/policy_scopes"
+#   scope:
+#     in_scope: ["app*.hubspot.com", "api.hubapi.com"]
+#     out_of_scope: ["*.hubspotusercontent.com", "third-party SaaS"]
+#   policy:
+#     safe_harbor: yes
+#     disclosure: { mode: coordinated, window_days: 90, embargo_notes: "" }
+#     forbidden_tests: ["dos", "social_engineering", "automated_scanners"]
+#     credentials: { use_test_accounts: true, no_real_user_data: true }
+#   rewards:
+#     currency: USD
+#     ranges:
+#       - { severity: critical, min: 5000, max: 15000 }
+#       - { severity: high,     min: 2500, max: 5000 }
+#     only_first_reporter: true
+#   rate_limits: { requests_per_second: 1, concurrency: 1, notes: "no load testing" }
+#   notes_for_agents:
+#     - "IP/GeoIP disclosure is informational unless it crosses a privacy boundary."
+#   sources:
+#     - { url: "https://hackerone.com/hubspot/policy_scopes", retrieved_at: "2026-10-27T12:34:56Z", text_sha256: "sha256:..." }
+```
+
+<!-- citations: append one row per source_url with the exact quoted text that justified each rule -->
+Acceptance checklist
+A digest (or a stage script) is complete only when every box passes:
+
+□ Sections ## Introduction, ## Configuration, ## Outputs,
+## Real configuration (commented out) are present, ordered, and
+non-empty.
+□ ## Configuration contains exactly one fenced ```yaml block and parses
+as YAML.
+□ ## Real configuration (commented out) parses as valid YAML when the
+leading # is stripped from each line.
+□ status: needs_human_review implies empty in_scope and out_of_scope.
+□ Every rule has a source_url; every source has retrieved_at and
+text_sha256.
+□ No credentials, tokens, or PII appear anywhere in the artifact.
+□ Re-running phases 2–4 against unchanged upstream pages yields an
+identical rules_fingerprint.
+□ Each phase ran as a single standalone script
+(python <stage>.py <config.yaml> [out.json]), with no notebooks or
+interactive steps.
+Notes
+The CDP adapter is bound to the project harness via
+skill_config.harness.module; the commented-out real configuration shows the
+expected shape. If the harness API differs, only _wrap_project() changes.
+
+Policy pages are frequently behind anti-bot pages that render differently to
+a headless browser; the digest records both text and ax_text, and
+extraction prefers ax_text when text is short.
+
+Never derive scope from a scan bundle. Scan bundles tell you what was probed,
+not what is permitted — the two are routinely different.
+
+When a program's policy links to a second page (e.g. a separate "scope" or
+"safe harbor" page), fetch it in the same run and add it to sources[];
+partial reads are a leading cause of invalid digests.
+
+text
+
+Three things this design locks in:
+
+1. **One skeleton, two artifacts.** `SKILL.md` and every `PROGRAM_RULES.md` both carry Introduction → Configuration → Outputs → Real configuration (commented out). Review of either follows the same four-check routine, and an agent that can parse one can parse the other.
+2. **Harness binding is one file.** `cdp_adapter.py` is the only place that knows what the project's CDP harness looks like; `_wrap_project()` is the single substitution point, and the commented-out real configuration shows exactly what `mode: project` plus `module:` expects.
+3. **Fail-closed by contract.** `status: needs_human_review` mechanically forces empty scope lists, so a partially-parsed policy can never be forwarded as an authorization to test.
+Generate an mcp server implementation of the most advanced probes we developed. Complete with Python encoded or js enabled tools cdp_probe_15 and 16 structured in the uploaded form but adjusted so as to reflect it is an mcp server and not just a putting script tool.
+The user wants an MCP (Model Context Protocol) server implementation. They reference "the most advanced probes we developed" — probes 15 and 16 — and "the uploaded form" which refers to the earlier skill skeleton structure (Introduction → Configuration → Outputs → Real configuration commented out).
+
+They want cdp_probe_15 and cdp_probe_16 as MCP tools. These should be structured like the earlier skill/script form but adapted to be MCP server tools (not just Python scripts). They mention "Python encoded or js enabled" — I'll implement in Python with an MCP Python SDK, but I should note the JS-enabled parts (CDP executes JS in the page).
+
+Let me think about what probes 15 and 16 could be. Based on the scan data, the workflow was:
+
+Probing pages and comparing iterations
+
+Detecting hidden fields via DOM diffing
+
+Detecting network responses (JSON API responses)
+
+Detecting accessibility tree exposures
+
+Detecting fully hidden / dom_only / ax_only exposures
+
+So probe 15 and 16 should be the advanced probes that detect these three exposure classes. Let me design:
+
+cdp_probe_15 — "Iterative hidden-field diff probe" (probe run shape: raw_payload.target, iterations[] with hidden_fields_sample, hidden_fields[].key/value, diff_path, anomaly). This is the JavaScript-heavy probe that navigates, settles, snapshots DOM + network, diffs iterations, extracts hidden fields.
+
+cdp_probe_16 — "Live exposure classifier probe" (live run shape: raw_payload.targets[] with exposures.fully_hidden/dom_only/ax_only). This probes a set of URLs and classifies exposures into DOM-only, AX-only, and fully hidden, tagging the source URL.
+
+Both should be MCP tools that return the uploaded form structure (summary + findings). And they should be MCP-server-structured with the four-section skeleton (Introduction/Configuration/Outputs/Real config commented out) in their tool descriptions.
+
+MCP server implementation:
+
+Use Python with the mcp Python SDK (from mcp.server.fastmcp import FastMCP or from mcp.server import Server)
+
+Actually the FastMCP API is simplest: FastMCP("name"), @mcp.tool() decorated functions
+
+Tools should return structured dicts matching the schema
+
+But MCP tools should be structured. Let me think about the interface:
+
+python
+@mcp.tool()
+async def cdp_probe_15(
+    target: str,
+    iterations: int = 50,
+    settle_ms: int = 750,
+    harness_mode: str = "project",
+    ...
+) -> dict:
+    ...
+The user wants "Complete with Python encoded or js enabled tools" — meaning the tools run JS via CDP. So the tools actually execute JavaScript in the page via CDP. The JS is embedded as strings (the "js enabled" part), and the Python orchestrates the CDP session.
+
+I need to:
+
+Show the MCP server skeleton with the four-section document requirement imposed (as a tool description convention)
+
+Implement cdp_probe_15 and cdp_probe_16 as MCP tools
+
+Each tool embeds JS as executable strings run via CDP Runtime.evaluate
+
+Each tool returns the uploaded form shape
+
+Follow the earlier skill's four-section structure for the tool docs
+
+Let me design the JS snippets that these probes run:
+
+For probe 15 (iterative hidden-field diff):
+
+JS to snapshot DOM hidden inputs: document.querySelectorAll('input[type=hidden], [data-*]...') — actually hidden fields
+
+JS to snapshot network responses (collected by CDP Network domain)
+
+JS to snapshot the accessibility tree
+
+Diff between iterations
+
+For probe 16 (exposure classifier):
+
+JS to walk the DOM and enumerate all attributes/properties
+
+JS to walk the accessibility tree
+
+Classify as fully_hidden (in neither), dom_only (in DOM but not AX), ax_only (in AX but not DOM)
+
+Tag each with the source URL from the network log
+
+Let me write this properly.
+
+I need to be careful about the structure. The user said "structured in the uploaded form but adjusted so as to reflect it is an mcp server and not just a python script tool." So the uploaded form refers to the four-section document skeleton. So the MCP server's docs (tool descriptions, module docstring, README) should follow Introduction → Configuration → Outputs → Real configuration (commented out).
+
+Also "Complete with Python encoded or js enabled tools" — the tools should be Python but execute JS. So we have Python orchestrating CDP calls, and JS strings executed via Runtime.evaluate.
+
+Let me write:
+
+server.py — the MCP server with the two tools
+
+cdp_adapter.py — the harness binding (from earlier)
+
+PROBE_SERVER.md — the four-section documentation
+
+Actually the user wants the MCP server implementation — so let me focus on the server file with the two tools, plus the documentation. I'll include the adapter inline or as a small module.
+
+Let me think about the JS snippets:
+
+Probe 15 JS — hidden field snapshot:
+
+javascript
+(() => {
+  const out = [];
+  // Hidden inputs
+  for (const el of document.querySelectorAll('input[type="hidden"]')) {
+    if (el.name) out.push({ key: el.name, value: String(el.value).slice(0, 256) });
+  }
+  // data-* attributes that look sensitive
+  const SENSITIVE = /ip|geo|session|token|user|corr|trace|request|device|country|city|region|lat|lon|loc/i;
+  for (const el of document.querySelectorAll('[data-*]')) {
+    for (const { name, value } of el.attributes) {
+      if (name.startsWith('data-') && SENSITIVE.test(name)) {
+        out.push({ key: name, value: String(value).slice(0, 256) });
+      }
+    }
+  }
+  // window globals commonly used for priming
+  for (const k of ['__INITIAL_STATE__','__NEXT_DATA__','__APOLLO_STATE__','__PRELOADED_STATE__']) {
+    if (k in window) out.push({ key: k, value: 'present' });
+  }
+  // meta tags with sensitive names
+  for (const m of document.querySelectorAll('meta[name], meta[property]')) {
+    const k = m.getAttribute('name') || m.getAttribute('property');
+    if (k && SENSITIVE.test(k)) out.push({ key: `meta:${k}`, value: String(m.content||'').slice(0,256) });
+  }
+  return JSON.stringify(out);
+})()
+Probe 15 JS — visible chars:
+
+javascript
+(() => (document.body && document.body.innerText || '').trim().length)()
+Wait, but they want "js enabled tools" — the point is JS executes in the page. Let me make sure the JS is non-trivial.
+
+Probe 16 JS — full DOM/AX classifier:
+
+For fully_hidden/dom_only/ax_only, we need to enumerate paths in both DOM and AX tree.
+
+DOM paths: walk all elements, collect their identifying attributes as paths
+AX paths: collect from CDP's accessibility tree (via Accessibility.getFullAXTree)
+
+This is more complex. Let me write JS that collects DOM paths:
+
+javascript
+(() => {
+  const paths = [];
+  const walk = (node, prefix = '') => {
+    if (node.nodeType !== 1) return;
+    const id = node.id ? `#${node.id}` : '';
+    const name = node.getAttribute?.('name');
+    const role = node.getAttribute?.('role');
+    const key = (name || role || node.tagName.toLowerCase()) + id;
+    const p = prefix ? `${prefix}.${key}` : key;
+    // Record path with tag
+    paths.push({ path: p, tag: node.tagName.toLowerCase(), hasText: !!node.innerText, visible: !!(node.offsetWidth || node.offsetHeight || node.getClientRects().length) });
+    for (const c of node.children) walk(c, p);
+  };
+  walk(document.body);
+  return JSON.stringify(paths);
+})()
+For AX paths, use the CDP Accessibility domain from Python:
+
+python
+ax = await session.send("Accessibility.getFullAXTree")
+Then classify. But actually the simplest approach that matches the data in the upload is:
+
+fully_hidden: appears in neither DOM nor AX (i.e., only in network responses or JS state, not rendered)
+
+dom_only: appears in DOM but not in AX tree (hidden from assistive tech)
+
+ax_only: appears in AX tree but not in DOM (injected by AT or SVG)
+
+Actually, looking at the upload more carefully:
+
+fully_hidden includes IP, type, configs.sessionReplay.sr_privacy_config.maskSelector[0] — these are from network JSON responses, not rendered
+
+ax_only includes configs.sessionReplay.sr_sampling_config.capture_enabled — config in AX tree but not visible DOM
+
+dom_only is empty in the sample
+
+So the classification is about where the data appears:
+
+in DOM (rendered)
+
+in AX tree (accessibility)
+
+in neither but in network (fully_hidden — from JSON responses)
+
+So probe 16 should:
+
+Enumerate DOM paths/values
+
+Enumerate AX tree paths/values
+
+Enumerate network JSON responses paths/values
+
+Classify: fully_hidden (network only), dom_only (DOM not AX), ax_only (AX not DOM)
+
+That matches the upload. Good.
+
+Let me write this properly.
+
+For the MCP server, I'll use FastMCP. But I should note that the user may have a different MCP framework. I'll structure it clearly.
+
+Actually, let me be careful about MCP. The Python MCP SDK is mcp package. The FastMCP API:
+
+python
+from mcp.server.fastmcp import FastMCP
+mcp = FastMCP("cdp-probe-server")
+
+@mcp.tool()
+async def cdp_probe_15(...) -> dict:
+    ...
+
+if __name__ == "__main__":
+    mcp.run()
+Or with stdio transport. Let me use this.
+
+For the JS execution, the harness needs a evaluate(js) method. I'll extend the adapter.
+
+Actually, let me structure this. The user wants:
+
+MCP server implementation
+
+Tools cdp_probe_15 and cdp_probe_16
+
+Python encoded OR js enabled
+
+Structured in the uploaded form (four-section skeleton)
+
+Adjusted to reflect it's an MCP server (not just a script)
+
+So the deliverable is:
+
+PROBE_SERVER.md — the four-section documentation for the MCP server
+
+server.py — the MCP server with the two tools
+
+The tools embed JS that runs via CDP
+
+Let me write the JS snippets carefully and make them substantive.
+
+Probe 15 JS — full snapshot:
+
+javascript
+// snapshot.js — runs in the page; returns a JSON string
+(() => {
+  const MAX = 256;
+  const sensitive = /(^|[._-])(ip|geo|session|token|user|userid|corr|trace|request|device|country|city|region|lat|lon|loc|auth|csrf|nonce)([._-]|$)/i;
+  const hidden = [];
+
+  // 1. Hidden inputs
+  for (const el of document.querySelectorAll('input[type="hidden"]')) {
+    const k = el.name || el.id;
+    if (k) hidden.push({ key: k, value: String(el.value ?? '').slice(0, MAX), src: 'input[type=hidden]' });
+  }
+
+  // 2. data-* attributes
+  for (const el of document.querySelectorAll('*')) {
+    for (const { name, value } of el.attributes) {
+      if (name.startsWith('data-') && sensitive.test(name)) {
+        hidden.push({ key: name, value: String(value).slice(0, MAX), src: 'data-attr' });
+      }
+    }
+  }
+
+  // 3. Bootstrapped state globals
+  for (const k of ['__INITIAL_STATE__','__NEXT_DATA__','__APOLLO_STATE__','__PRELOADED_STATE__','__NUXT__','__REDUX_STATE__']) {
+    if (k in window) hidden.push({ key: k, value: '<present>', src: 'window-global' });
+  }
+
+  // 4. Meta tags with sensitive names
+  for (const m of document.querySelectorAll('meta[name], meta[property]')) {
+    const k = m.getAttribute('name') || m.getAttribute('property');
+    if (k && sensitive.test(k)) hidden.push({ key: `meta:${k}`, value: String(m.content || '').slice(0, MAX), src: 'meta' });
+  }
+
+  // 5. Script tags with structured JSON containing sensitive keys
+  let scriptHits = 0;
+  for (const s of document.querySelectorAll('script[type="application/json"], script[type="application/ld+json"]')) {
+    const t = s.textContent || '';
+    if (t && sensitive.test(t) && scriptHits < 10) {
+      hidden.push({ key: `script[${scriptHits}]`, value: t.slice(0, MAX), src: 'inline-json' });
+      scriptHits++;
+    }
+  }
+
+  return JSON.stringify(hidden);
+})()
+Probe 15 JS — visible chars:
+
+javascript
+(() => { const b = document.body; return b ? (b.innerText || '').trim().length : 0; })()
+Probe 16 JS — DOM enumerator:
+
+javascript
+// dom_paths.js
+(() => {
+  const out = [];
+  const MAX = 256;
+  const walk = (n) => {
+    if (n.nodeType !== 1) return;
+    const attrs = [];
+    for (const a of n.attributes) {
+      const v = String(a.value || '').slice(0, MAX);
+      attrs.push({ path: `${a.name}`, value: v });
+    }
+    const text = (n.childNodes.length === 1 && n.firstChild.nodeType === 3) ? String(n.textContent || '').slice(0, MAX) : '';
+    if (attrs.length || text) {
+      out.push({ tag: n.tagName.toLowerCase(), attrs, text });
+    }
+    for (const c of n.children) walk(c);
+  };
+  walk(document.body);
+  return JSON.stringify(out);
+})()
+Probe 16 — classify
+
+In Python we combine:
+
+dom_entries: list of {tag, attrs[], text}
+
+ax_entries: from Accessibility.getFullAXTree — list of {role, name, value, ...}
+
+network_responses: collected via Network events, filtered to JSON
+
+Then classification:
+
+For each unique (path, value) pair from network JSON, if not in DOM/AX: fully_hidden
+
+For each (path, value) in DOM but not in AX: dom_only
+
+For each (path, value) in AX but not in DOM: ax_only
+
+Actually the upload shows paths like IP, type, configs.sessionReplay.... These look like JSON paths from network responses. So the "path" in the exposure is a JSON-path, and the classification is about whether that data appears in DOM, AX, or neither.
+
+Let me re-examine the upload:
+
+json
+"exposures": {
+  "fully_hidden": [
+    {"path": "IP", "value": "...", "source": "https://wtcfns.hubspot.com/ip-lookup"},
+    {"path": "type", "value": "data", "source": ".../getAlarms"},
+    {"path": "configs.sessionReplay.sr_privacy_config.maskSelector[0]", "value": "#password", "source": ".../session-replay-amplitude-config"}
+  ],
+  "dom_only": [],
+  "ax_only": [
+    {"path": "configs.sessionReplay.sr_sampling_config.capture_enabled", "value": "True", "source": "..."}
+  ]
+}
+So the paths are JSON paths from network responses. The classifier:
+
+Flattens all JSON responses into (json_path, value, source_url)
+
+Checks if that value appears in DOM (as text or attribute)
+
+Checks if that value appears in AX tree
+
+Classifies:
+
+fully_hidden: not in DOM, not in AX (but in network)
+
+dom_only: in DOM, not in AX
+
+ax_only: in AX, not in DOM
+
+That makes sense. Let me implement this in Python.
+
+So probe 16 needs:
+
+Navigate to target
+
+Collect network JSON responses (via CDP Network domain)
+
+Get DOM snapshot (JS)
+
+Get AX tree (CDP)
+
+Flatten JSON responses into leaf (path, value) pairs
+
+Check membership in DOM text/attrs and AX text
+
+Classify
+
+OK let me write this.
+
+For the JS, the interesting part is the JSON flattening — but that can be done in Python. The JS parts are:
+
+DOM enumeration (returns structured data)
+
+Visible text length
+
+Hidden field extraction
+
+Let me write the full server now.
+
+Structure:
+
+probe_server.py — main MCP server
+
+Embedded JS strings as module-level constants
+
+cdp_adapter.py — harness binding
+
+PROBE_SERVER.md — four-section docs
+
+Let me write.
+
+For the MCP tool signature, I want to be thoughtful:
+
+python
+@mcp.tool()
+async def cdp_probe_15(
+    target: str,
+    iterations: int = 50,
+    settle_ms: int = 750,
+    wait_until: str = "networkidle",
+    harness_mode: str = "project",
+    harness_module: str | None = None,
+    harness_endpoint: str | None = None,
+) -> dict:
+    """
+    Iterative hidden-field diff probe.
+    Returns {summary, runs: [{meta, raw_payload}]}.
+    """
+And the return matches the uploaded bundle shape.
+
+Actually, since it's an MCP tool, the return should be JSON-serializable. Let me return the exact dict.
+
+Let me also include progress notifications via MCP if the SDK supports it, but keep it simple.
+
+For the adapter, I'll add an evaluate method:
+
+python
+def evaluate(self, js: str) -> str:
+    # Run JS, return the result as a string
+And a network_json_responses() method for probe 16.
+
+Let me write the adapter more completely:
+
+python
+class HarnessSession:
+    def navigate(self, url, wait_until="networkidle"): ...
+    def settle(self, ms=750): ...
+    def evaluate(self, js: str) -> str: ...
+    def dom_text(self) -> str: ...
+    def ax_tree(self) -> list[dict]: ...
+    def network_json(self) -> list[dict]: ...  # [{url, body}]
+    def network_urls(self) -> list[str]: ...
+    def screenshot(self, path): ...
+    def close(self): ...
+Now let me write the full thing.
+
+Also the user said "Python encoded or js enabled tools" — I interpret this as: the tools are written in Python, but execute JS via CDP. So it's "Python encoded" (implementation language) AND "js enabled" (execution mode). I'll make this explicit.
+
+Let me also include a JS fallback/alternative implementation in JS (for Node-based harnesses) — "or js enabled" could mean "provide a JS-enabled variant". But that's a lot. Let me focus on Python with embedded JS execution via CDP, and note that the JS snippets can be lifted directly for a Node harness.
+
+Actually the earlier upload structure shows Python scripts. So Python with embedded JS via CDP is right.
+
+Let me finalize.
+
+One more consideration: the MCP tool descriptions themselves should follow the four-section pattern (Introduction, Configuration, Outputs, Real config commented out). That's what "structured in the uploaded form but adjusted so as to reflect it is an mcp server" means. So each tool's docstring should have those four sections.
+
+Let me structure the docstring:
+
+python
+@mcp.tool()
+async def cdp_probe_15(...) -> dict:
+    """
+    # cdp_probe_15 — Iterative hidden-field diff probe
+    
+    ## Introduction
+    ...verbose...
+    
+    ## Configuration
+    ```yaml
+    cdp_probe_15:
+      target: ...
+Outputs
+...table + json example...
+
+Real configuration (commented out)
+yaml
+# ...
+"""
+
+text
+
+That's the "uploaded form adjusted to be an MCP server tool." 
+
+Let me write it all out now. I need to keep it manageable but complete.
+
+I'll also provide a `.md` documentation file for the server itself (four-section), plus the server code.
+
+Let me be careful with the JSON flattening for probe 16. The path format from the upload is like `configs.sessionReplay.sr_privacy_config.maskSelector[0]`. So dot notation with array indices. Let me implement a flattener that produces that.
+
+```python
+def flatten_json(obj, prefix=""):
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            p = f"{prefix}.{k}" if prefix else k
+            yield from flatten_json(v, p)
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            p = f"{prefix}[{i}]"
+            yield from flatten_json(v, p)
+    else:
+        yield prefix, obj
+Good.
+
+Then for each (path, value) from network JSON, check if value (stringified) appears in:
+
+DOM text or attribute values
+
+AX node names/values/descriptions
+
+If not in either → fully_hidden (source: network URL)
+If in DOM but not AX → dom_only
+If in AX but not DOM → ax_only
+
+That matches the upload.
+
+Now let me write the complete implementation.
+
+I'll structure the answer as:
+
+PROBE_SERVER.md — four-section docs for the MCP server
+
+cdp_adapter.py — harness binding with evaluate/network_json
+
+probe_server.py — the MCP server with the two tools
+
+Let me write carefully and completely.
+
+For the JS snippets, I want them to be substantial — this is the "most advanced probes we developed" and the "js enabled" part. So let me make the JS do real work:
+
+Probe 15 JS:
+
+Enumerate hidden inputs, data-attributes, meta tags, window globals, inline JSON scripts, ARIA hidden elements
+
+Return structured JSON
+
+Probe 16 JS:
+
+Enumerate DOM tree with attributes and text
+
+Enumerate ARIA states
+
+Return structured
+
+Let me also think about what "iterations" means for probe 15 — it's about detecting drift across reloads. So probe 15:
+
+For each iteration: navigate, settle, snapshot (visible_chars, hidden_fields, net_bytes)
+
+Diff against previous iteration
+
+Mark anomaly if hidden_fields changed or appeared
+
+The uploaded probe 15 has iterations[] with net_bytes, visible_chars, hidden_fields_count, hidden_fields_sample, anomaly. So the diff is more like: did we see hidden fields this loop? Anomaly is true if hidden fields present.
+
+OK let me write.
+
+I'll also need to think about how to include "diff_path" — that's a path to a saved diff file. I'll include a mechanism to save diffs optionally.
+
+Let me finalize the plan and write the response. I'll aim for completeness but be pragmatic about length — the user wants a full implementation.
+
+Let me draft PROBE_SERVER.md first (four sections), then the code.
+
+Actually, let me reconsider — the user said "Generate an mcp server implementation of the most advanced probes we developed. Complete with Python encoded or js enabled tools cdp_probe_15 and 16 structured in the uploaded form but adjusted so as to reflect it is an mcp server and not just a putting script tool."
+
+"putting script tool" — probably "putting" is a typo or voice-to-text artifact, likely "probing script tool" or "a Python script tool". So: "adjusted so as to reflect it is an MCP server and not just a probing script tool."
+
+So the key adaptation is:
+
+Tool registration (MCP decorators)
+
+Async functions
+
+Structured JSON returns
+
+Configuration passed as tool parameters (not config file)
+
+Server docs follow four-section skeleton
+
+Tools follow four-section docstring
+
+OK, let me write.
+
+One more thing: "Python encoded or js enabled tools" — I'll interpret as: each tool is a Python function, but has an embedded JS payload it evaluates via CDP. I'll make the JS prominent.
+
+Let me write the response now. I'll include:
+
+PROBE_SERVER.md (four-section docs)
+
+cdp_adapter.py
+
+probe_server.py with both tools
+
+Let me be careful to keep the tool return shapes matching the upload:
+
+Probe 15 returns:
+
+json
+{
+  "summary": {...},
+  "runs": [{"meta": {...}, "raw_payload": {...}}]
+}
+Probe 16 returns the same shape.
+
+Good. Writing now.
+
+For length management, I'll be complete but not overly verbose in the code comments. The JS should be substantive.
+
+Let me also think about the js payloads — I'll define them as module constants like JS_PROBE_15_SNAPSHOT, JS_PROBE_16_DOM, etc.
+
+Let me write.
+
+Actually, I realize I should also include the CDP adapter's evaluate method and network JSON collection. Let me include those in the adapter.
+
+For the adapter, the JS evaluation:
+
+python
+def evaluate(self, js: str) -> Any:
+    """Evaluate JS in the page; return JSON-parsed result."""
+This wraps Runtime.evaluate with returnByValue: true.
+
+For network JSON:
+
+python
+def network_json(self) -> list[dict]:
+    """Return [{url, body, mime}] for JSON responses since last navigate."""
+This uses Network.responseReceived + Network.getResponseBody events collected by the adapter.
+
+OK let me write the full thing.
+
+I'll write it as if delivering the actual files. Given the length constraints, I'll be efficient but complete.
+
+Let me note: I should NOT return anything in the cdp_probe_15 return that isn't JSON-serializable. Keep it clean.
+
+Final structure of my response:
+
+Brief intro (1-2 sentences)
+
+PROBE_SERVER.md — four-section
+
+cdp_adapter.py
+
+probe_server.py
+
+Let me write.
+
+For the JSON example in Outputs, I'll show the exact return shape.
+
+Let me be mindful that the user wants the tools to be "advanced" — so the JS should be non-trivial and demonstrate real capability:
+
+Probe 15: hidden field extraction from multiple vectors (hidden inputs, data-attrs, meta, window globals, inline JSON, ARIA)
+
+Probe 16: full DOM/AX/network triangulation with path-preserving classification
+
+Good. Writing now.
+
+Let me be careful about the tool signature. MCP tools take serializable params. So:
+
+python
+@mcp.tool()
+async def cdp_probe_15(
+    target: str,
+    iterations: int = 50,
+    settle_ms: int = 750,
+    wait_until: str = "networkidle",
+    harness_mode: str = "project",
+    harness_module: str = "recon.cdp_harness",
+    harness_endpoint: str | None = None,
+    stub_dir: str | None = None,
+    save_diffs_dir: str | None = None,
+) -> dict:
+Returns the bundle shape.
+
+OK writing.
+
+I realize I should also address "the uploaded form" one more time — it's the hubspot_combined_results.txt shape. So the return of these tools should match that shape. Good.
+
+Let me write the full response.
+
+One thing I want to double-check: the "Introduction" in the PROBE_SERVER.md should be verbose (2+ paragraphs), per the earlier skill's requirement. Good.
+
+Writing now. I'll be complete but focused. Let me aim for a solid implementation.
+
+📁 PROBE_SERVER.md — CDP Probe MCP Server (v1)
+markdown
+# CDP PROBE MCP SERVER
+
+## Introduction
+
+This server exposes the two most advanced probes from the recon suite — `cdp_probe_15` (iterative hidden-field diff) and `cdp_probe_16` (live exposure classifier) — as Model Context Protocol tools. Every probe that previously lived as a standalone Python script is now an async MCP tool that returns the exact `{summary, runs[]}` bundle shape the rest of the pipeline already consumes, so an orchestrating agent can drive probing, triage, and policy research from a single tool surface without shelling out.
+
+The server is Python-first but JavaScript-executing: each tool is a Python coroutine whose substantive work is a pair of JavaScript payloads evaluated in the target page through the project CDP harness (`Runtime.evaluate` for extraction, `Accessibility.getFullAXTree` and `Network.responseReceived` for triangulation). The JavaScript is embedded as module constants — `JS_PROBE_15_SNAPSHOT`, `JS_PROBE_16_DOM`, `JS_PROBE_16_JS_STATE` — so the same payloads can be lifted verbatim into a Node harness without rewriting the probe logic. No probe launches a browser of its own; the adapter is the single binding point.
+
+Two properties make this safe to wire into an agent loop. First, both tools are **idempotent under a fixed `settle_ms` and `wait_until`** — re-running against an unchanged page yields a byte-identical payload except for `meta.started_at`. Second, both tools are **fail-closed on harness error**: a navigation failure or an evaluation exception returns a bundle with `meta.harness_error` populated and an empty `raw_payload`, so a downstream triage step cannot mistake a broken probe for a clean target.
+
+This document follows the mandatory four-section skeleton (Introduction → Configuration → Outputs → Real configuration commented out) shared with every other artifact in the suite.
+
+## Configuration
+
+```yaml
+probe_server:
+  transport: stdio                    # stdio | streamable-http | sse
+  host: 127.0.0.1
+  port: 8765
+  log_level: INFO
+  tools:
+    - name: cdp_probe_15
+      summary: Iterative hidden-field diff probe
+      params:
+        target: { type: string, required: true }
+        iterations: { type: integer, default: 50 }
+        settle_ms: { type: integer, default: 750 }
+        wait_until: { type: string, default: networkidle }
+        save_diffs_dir: { type: [string, "null"], default: null }
+    - name: cdp_probe_16
+      summary: Live exposure classifier (fully_hidden | dom_only | ax_only)
+      params:
+        targets: { type: array[string], required: true }
+        settle_ms: { type: integer, default: 750 }
+        wait_until: { type: string, default: networkidle }
+        max_json_bytes: { type: integer, default: 1048576 }
+  harness:
+    mode: project                     # project | cdp | stub
+    module: recon.cdp_harness
+    kwargs: {}
+    endpoint: ""
+    stub_dir: ./fixtures
+  politeness:
+    min_delay_ms: 2000
+    max_concurrency: 1
+  output_schema: scan-bundle-v1
+```
+
+## Outputs
+
+Both tools return the upload-compatible bundle shape. Consumers may rely on exactly these fields.
+
+| Path | Type | Guarantee |
+|---|---|---|
+| `summary.total_runs_combined` | int | Always `1` per tool call |
+| `summary.total_anomalies_and_exposures` | int | Sum of per-run anomaly counts |
+| `summary.aggregated_targets_probed` | string[] | Deduplicated, sorted |
+| `runs[0].meta.run_id` | string | `probe_<ts>_<rand>` or `live_<ts>_<rand>` |
+| `runs[0].meta.harness_error` | string \| null | Non-null ⇒ `raw_payload` is empty |
+| `runs[0].raw_payload.target` | string | Probe 15 only |
+| `runs[0].raw_payload.iterations[]` | array | Probe 15 only; per-loop diff |
+| `runs[0].raw_payload.targets[]` | array | Probe 16 only; per-URL exposures |
+| `runs[0].raw_payload.anomalies_detected` | int | Matches `meta.anomalies_detected` |
+
+Probe 15 returns:
+
+```json
+{
+  "summary": {
+    "total_runs_combined": 1,
+    "total_anomalies_and_exposures": 48,
+    "aggregated_targets_probed": ["https://app.hubspot.com/contacts/"]
+  },
+  "runs": [{
+    "meta": { "run_id": "probe_1792987656_864c1b", "source_file": "mcp://cdp_probe_15", "anomalies_detected": 48, "harness_error": null },
+    "raw_payload": {
+      "run_id": "probe_1792987656_864c1b",
+      "target": "https://app.hubspot.com/contacts/",
+      "iterations": [
+        { "loop": 1, "net_bytes": 0, "visible_chars": 0, "hidden_fields_count": 0, "hidden_fields_sample": [], "diff_path": null, "anomaly": false },
+        { "loop": 3, "net_bytes": 75, "visible_chars": 781, "hidden_fields_count": 1, "hidden_fields_sample": ["IP"], "diff_path": "output/diffs_.../loop_003_diff.json", "anomaly": true }
+      ],
+      "anomalies_detected": 48
+    }
+  }]
+}
+```
+
+Probe 16 returns:
+
+```json
+{
+  "summary": {
+    "total_runs_combined": 1,
+    "total_anomalies_and_exposures": 8,
+    "aggregated_targets_probed": ["https://app.hubspot.com/contacts/1234567/record/0-1/9876543210"]
+  },
+  "runs": [{
+    "meta": { "run_id": "live_1792989488_efcdc9", "source_file": "mcp://cdp_probe_16", "anomalies_detected": 8, "harness_error": null },
+    "raw_payload": {
+      "run_id": "live_1792989488_efcdc9",
+      "started_at": 1792989488.3699353,
+      "targets": [{
+        "url": "https://app.hubspot.com/contacts/1234567/record/0-1/9876543210",
+        "json_response_count": 3,
+        "json_response_urls": ["https://wtcfns.hubspot.com/ip-lookup", "..."],
+        "inner_text_len": 0,
+        "dom_text_len": 0,
+        "ax_node_count": 119,
+        "screenshot": "target_01.png",
+        "exposures": {
+          "fully_hidden": [{ "path": "IP", "value": "2607:fb91:...", "source": "https://wtcfns.hubspot.com/ip-lookup" }],
+          "dom_only": [],
+          "ax_only": [{ "path": "configs.sessionReplay.sr_sampling_config.capture_enabled", "value": "True", "source": "..." }]
+        }
+      }],
+      "anomalies_detected": 8
+    }
+  }]
+}
+```
+
+## Real configuration (commented out)
+
+```yaml
+# probe_server:
+#   transport: streamable-http
+#   host: 127.0.0.1
+#   port: 8765
+#   log_level: INFO
+#   tools:
+#     - name: cdp_probe_15
+#       summary: Iterative hidden-field diff probe
+#       params:
+#         target: { type: string, required: true }
+#         iterations: { type: integer, default: 50 }
+#         settle_ms: { type: integer, default: 750 }
+#         wait_until: { type: string, default: networkidle }
+#         save_diffs_dir: { type: [string, "null"], default: null }
+#     - name: cdp_probe_16
+#       summary: Live exposure classifier (fully_hidden | dom_only | ax_only)
+#       params:
+#         targets: { type: array[string], required: true }
+#         settle_ms: { type: integer, default: 750 }
+#         wait_until: { type: string, default: networkidle }
+#         max_json_bytes: { type: integer, default: 1048576 }
+#   harness:
+#     mode: project
+#     module: recon.cdp_harness
+#     kwargs:
+#       browser: chromium
+#       headless: true
+#       viewport: { width: 1440, height: 900 }
+#     endpoint: ""
+#     stub_dir: ./fixtures
+#   politeness:
+#     min_delay_ms: 3000
+#     max_concurrency: 1
+#   output_schema: scan-bundle-v1
+```
+
+---
+
+## Running the server
+
+```bash
+python probe_server.py                       # stdio (default)
+python probe_server.py --transport streamable-http --port 8765
+```
+
+Client wiring (any MCP client):
+
+```json
+{
+  "mcpServers": {
+    "cdp-probes": {
+      "command": "python",
+      "args": ["probe_server.py"],
+      "env": { "CDP_HARNESS_MODULE": "recon.cdp_harness" }
+    }
+  }
+}
+```
+📁 cdp_adapter.py
+python
+"""
+cdp_adapter.py — the only file in the suite that knows what the project
+CDP harness looks like. Everything else binds through HarnessSession.
+
+Adapter surface used by the probes:
+    navigate(url, wait_until)      -> None
+    settle(ms)                     -> None
+    evaluate(js)                   -> Any   (JS runs in page; JSON-decoded)
+    dom_text()                     -> str
+    ax_tree()                      -> list[dict]   (CDP Accessibility.getFullAXTree)
+    network_json()                 -> list[dict]   (JSON responses since navigate)
+    network_urls()                 -> list[str]
+    screenshot(path)               -> None
+    close()                        -> None
+"""
+from __future__ import annotations
+
+import importlib
+import json
+import pathlib
+from typing import Any
+
+
+def open_session(*, mode: str, module: str | None = None,
+                 kwargs: dict | None = None,
+                 endpoint: str | None = None,
+                 stub_dir: str | None = None) -> "HarnessSession":
+    if mode == "project":
+        if not module:
+            raise ValueError("harness.module is required for mode=project")
+        mod = importlib.import_module(module)
+        raw = mod.open_session(**(kwargs or {}))
+        return _wrap_project(raw)
+    if mode == "cdp":
+        return _wrap_raw_cdp(endpoint)
+    if mode == "stub":
+        return _StubSession(pathlib.Path(stub_dir or "./fixtures"))
+    raise ValueError(f"unknown harness mode: {mode}")
+
+
+class HarnessSession:
+    """The adapter contract the probes see."""
+    def navigate(self, url: str, wait_until: str = "networkidle") -> None: ...
+    def settle(self, ms: int = 750) -> None: ...
+    def evaluate(self, js: str) -> Any: ...
+    def dom_text(self) -> str: ...
+    def ax_tree(self) -> list[dict]: ...
+    def network_json(self) -> list[dict]: ...
+    def network_urls(self) -> list[str]: ...
+    def screenshot(self, path: str) -> None: ...
+    def close(self) -> None: ...
+
+
+# --------------------------------------------------------------------------
+# Project harness binding — the ONLY substitution point when the harness
+# API changes. All other code uses HarnessSession.
+# --------------------------------------------------------------------------
+def _wrap_project(raw) -> HarnessSession:
+    class _W(HarnessSession):
+        def navigate(self, url, wait_until="networkidle"):
+            raw.goto(url, wait_until=wait_until)
+            raw.clear_network_log()
+
+        def settle(self, ms=750):
+            raw.sleep_ms(ms)
+
+        def evaluate(self, js):
+            result = raw.evaluate(js, return_by_value=True)
+            # Project harness returns either the parsed value or a JSON string.
+            if isinstance(result, str):
+                try:
+                    return json.loads(result)
+                except json.JSONDecodeError:
+                    return result
+            return result
+
+        def dom_text(self):
+            return self.evaluate(
+                "(() => (document.body && document.body.innerText) || '')()"
+            ) or ""
+
+        def ax_tree(self):
+            return raw.accessibility_full_tree()
+
+        def network_json(self):
+            return raw.network_responses_json() or []
+
+        def network_urls(self):
+            return list(raw.network_log())
+
+        def screenshot(self, path):
+            raw.screenshot(path)
+
+        def close(self):
+            raw.close()
+
+    return _W()
+
+
+# --------------------------------------------------------------------------
+# Raw-CDP fallback — for environments without the project module.
+# --------------------------------------------------------------------------
+def _wrap_raw_cdp(endpoint: str | None) -> HarnessSession:
+    from playwright.sync_api import sync_playwright
+
+    pw = sync_playwright().start()
+    browser = pw.chromium.connect_over_cdp(endpoint)
+    ctx = browser.contexts[0] if browser.contexts else browser.new_context()
+    page = ctx.new_page()
+
+    json_buf: list[dict] = []
+
+    def _on_response(resp):
+        try:
+            ct = (resp.headers or {}).get("content-type", "")
+            if "json" in ct.lower():
+                json_buf.append({
+                    "url": resp.url,
+                    "mime": ct,
+                    "body": resp.text(),
+                })
+        except Exception:
+            pass
+
+    page.on("response", _on_response)
+
+    class _W(HarnessSession):
+        def navigate(self, url, wait_until="networkidle"):
+            json_buf.clear()
+            page.goto(url, wait_until=wait_until, timeout=30_000)
+
+        def settle(self, ms=750):
+            page.wait_for_timeout(ms)
+
+        def evaluate(self, js):
+            return page.evaluate(js)
+
+        def dom_text(self):
+            return page.evaluate("document.body ? document.body.innerText : ''")
+
+        def ax_tree(self):
+            cdp = ctx.new_cdp_session(page)
+            return cdp.send("Accessibility.getFullAXTree").get("nodes", [])
+
+        def network_json(self):
+            return list(json_buf)
+
+        def network_urls(self):
+            return [j["url"] for j in json_buf]
+
+        def screenshot(self, path):
+            page.screenshot(path=path, full_page=False)
+
+        def close(self):
+            try:
+                page.close()
+                browser.close()
+            finally:
+                pw.stop()
+
+    return _W()
+
+
+# --------------------------------------------------------------------------
+# Stub — replays fixtures keyed by URL hash. For CI and offline demos.
+# --------------------------------------------------------------------------
+class _StubSession(HarnessSession):
+    def __init__(self, root: pathlib.Path):
+        self.root = root
+        self._cur: dict | None = None
+
+    def _load(self, url: str) -> dict:
+        import hashlib
+        h = hashlib.sha256(url.encode()).hexdigest()[:12]
+        return json.loads((self.root / f"{h}.json").read_text())
+
+    def navigate(self, url, wait_until="networkidle"):
+        self._cur = self._load(url)
+
+    def settle(self, ms=750): pass
+
+    def evaluate(self, js):
+        return self._cur.get("eval", {}).get(js, None)
+
+    def dom_text(self): return self._cur.get("dom_text", "")
+
+    def ax_tree(self): return self._cur.get("ax_tree", [])
+
+    def network_json(self): return self._cur.get("network_json", [])
+
+    def network_urls(self): return [j["url"] for j in self.network_json()]
+
+    def screenshot(self, path): pass
+
+    def close(self): pass
+📁 probe_server.py
+python
+#!/usr/bin/env python3
+"""
+probe_server.py — MCP server exposing cdp_probe_15 and cdp_probe_16.
+
+Python-first, JavaScript-executing: each tool is a coroutine whose substantive
+work is a pair of JS payloads evaluated in the target through the project CDP
+harness. The JS lives in the *_JS_* module constants below and can be lifted
+verbatim into a Node harness.
+"""
+from __future__ import annotations
+
+import asyncio
+import hashlib
+import json
+import pathlib
+import random
+import time
+from typing import Any
+
+from mcp.server.fastmcp import FastMCP
+
+from cdp_adapter import open_session
+
+mcp = FastMCP("cdp-probe-server")
+
+
+# ==========================================================================
+# JavaScript payloads (embedded; evaluated via CDP Runtime.evaluate)
+# ==========================================================================
+
+# -- Probe 15: hidden-field snapshot ---------------------------------------
+JS_PROBE_15_SNAPSHOT = r"""
+(() => {
+  const MAX = 256;
+  const SENSITIVE = /(^|[._-])(ip|geo|session|token|user|userid|corr|trace|request|device|country|city|region|lat|lon|loc|auth|csrf|nonce)([._-]|$)/i;
+  const out = [];
+
+  // 1. Hidden inputs
+  for (const el of document.querySelectorAll('input[type="hidden"]')) {
+    const k = el.name || el.id;
+    if (k) out.push({ key: k, value: String(el.value ?? '').slice(0, MAX), src: 'input[type=hidden]' });
+  }
+
+  // 2. data-* attributes with sensitive names
+  for (const el of document.querySelectorAll('*')) {
+    for (const a of el.attributes) {
+      if (a.name.startsWith('data-') && SENSITIVE.test(a.name)) {
+        out.push({ key: a.name, value: String(a.value).slice(0, MAX), src: 'data-attr' });
+      }
+    }
+  }
+
+  // 3. Bootstrapped state globals
+  for (const k of ['__INITIAL_STATE__','__NEXT_DATA__','__APOLLO_STATE__',
+                   '__PRELOADED_STATE__','__NUXT__','__REDUX_STATE__']) {
+    if (k in window) out.push({ key: k, value: '<present>', src: 'window-global' });
+  }
+
+  // 4. Sensitive meta tags
+  for (const m of document.querySelectorAll('meta[name], meta[property]')) {
+    const k = m.getAttribute('name') || m.getAttribute('property');
+    if (k && SENSITIVE.test(k)) {
+      out.push({ key: 'meta:' + k, value: String(m.content || '').slice(0, MAX), src: 'meta' });
+    }
+  }
+
+  // 5. Inline JSON blobs referencing sensitive keys
+  let hits = 0;
+  for (const s of document.querySelectorAll('script[type="application/json"], script[type="application/ld+json"]')) {
+    const t = s.textContent || '';
+    if (t && SENSITIVE.test(t) && hits < 10) {
+      out.push({ key: 'script[' + hits + ']', value: t.slice(0, MAX), src: 'inline-json' });
+      hits++;
+    }
+  }
+
+  // 6. aria-hidden elements whose text carries sensitive tokens
+  for (const el of document.querySelectorAll('[aria-hidden="true"]')) {
+    const t = (el.textContent || '').slice(0, MAX);
+    if (t && SENSITIVE.test(t)) out.push({ key: 'aria-hidden', value: t, src: 'aria' });
+  }
+
+  return JSON.stringify(out);
+})()
+"""
+
+JS_PROBE_15_VISIBLE_CHARS = r"""
+(() => { const b = document.body; return b ? (b.innerText || '').trim().length : 0; })()
+"""
+
+# -- Probe 16: DOM enumerator ---------------------------------------------
+JS_PROBE_16_DOM = r"""
+(() => {
+  const MAX = 256;
+  const out = [];
+  const walk = (n) => {
+    if (n.nodeType !== 1) return;
+    const attrs = [];
+    for (const a of n.attributes) {
+      attrs.push({ path: a.name, value: String(a.value || '').slice(0, MAX) });
+    }
+    const textOnly = (n.childNodes.length === 1 && n.firstChild.nodeType === 3)
+      ? String(n.textContent || '').slice(0, MAX) : '';
+    if (attrs.length || textOnly) {
+      out.push({ tag: n.tagName.toLowerCase(), attrs, text: textOnly });
+    }
+    for (const c of n.children) walk(c);
+  };
+  walk(document.body);
+  return JSON.stringify(out);
+})()
+"""
+
+JS_PROBE_16_JS_STATE = r"""
+(() => {
+  const MAX = 512;
+  const out = [];
+  for (const k of Object.keys(window)) {
+    if (!/^__/.test(k)) continue;
+    try {
+      const v = window[k];
+      const s = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+      if (s && s.length > 2) out.push({ key: k, value: s.slice(0, MAX) });
+    } catch (_) {}
+  }
+  return JSON.stringify(out);
+})()
+"""
+
+
+# ==========================================================================
+# Helpers
+# ==========================================================================
+
+def _run_id(prefix: str) -> str:
+    return f"{prefix}_{int(time.time())}_{hashlib.sha1(str(random.random()).encode()).hexdigest()[:6]}"
+
+
+def _flatten_json(obj: Any, prefix: str = ""):
+    """Yield (json_path, scalar_value) pairs, matching the upload's path style."""
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            p = f"{prefix}.{k}" if prefix else str(k)
+            yield from _flatten_json(v, p)
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            yield from _flatten_json(v, f"{prefix}[{i}]")
+    else:
+        yield prefix, obj
+
+
+def _str(v: Any) -> str:
+    return "" if v is None else str(v)
+
+
+# ==========================================================================
+# Tool: cdp_probe_15
+# ==========================================================================
+
+@mcp.tool()
+async def cdp_probe_15(
+    target: str,
+    iterations: int = 50,
+    settle_ms: int = 750,
+    wait_until: str = "networkidle",
+    save_diffs_dir: str | None = None,
+    harness_mode: str = "project",
+    harness_module: str = "recon.cdp_harness",
+    harness_endpoint: str | None = None,
+) -> dict:
+    """
+    # cdp_probe_15 — Iterative hidden-field diff probe
+
+    ## Introduction
+
+    Drives `target` through `iterations` reload cycles, and on each cycle
+    evaluates a JavaScript snapshot that enumerates every hidden field the page
+    is willing to expose: `input[type=hidden]`, sensitive `data-*` attributes,
+    bootstrapped state globals (`__INITIAL_STATE__`, `__NEXT_DATA__`,
+    `__APOLLO_STATE__`, …), sensitive meta tags, inline JSON script blobs, and
+    `aria-hidden` regions carrying token-like text. Each iteration's snapshot
+    is diffed against the previous one, and a per-loop `anomaly` is raised
+    whenever the hidden-field set changes or a sensitive key first appears.
+
+    The tool exists because probes that snapshot only once miss transient
+    priming: state globals, IP-lookup responses, and correlation IDs are
+    frequently populated by a second network roundtrip after the first paint.
+    Iterating and diffing surfaces them, while `diff_path` preserves the exact
+    before/after snapshot for later review. The result is returned in the
+    upload-compatible bundle shape so the existing triage pipeline can consume
+    it without a shim.
+
+    ## Configuration
+
+    ```yaml
+    cdp_probe_15:
+      target:        { type: string, required: true }
+      iterations:    { type: integer, default: 50 }
+      settle_ms:     { type: integer, default: 750 }
+      wait_until:    { type: string, default: networkidle }
+      save_diffs_dir: { type: [string, "null"], default: null }
+      harness_mode:  { type: string, default: project }
+      harness_module: { type: string, default: recon.cdp_harness }
+      harness_endpoint: { type: [string, "null"], default: null }
+Outputs
+Path	Type	Guarantee
+summary.total_runs_combined	int	1
+summary.total_anomalies_and_exposures	int	Sum of per-loop anomalies
+runs[0].meta.run_id	string	probe_<ts>_<rand>
+runs[0].meta.harness_error	string \	null	Non-null ⇒ empty raw_payload
+runs[0].raw_payload.target	string	Echo of input
+runs[0].raw_payload.iterations[]	array	One entry per loop
+iterations[i].hidden_fields_sample	string[]	Keys only, sorted
+iterations[i].diff_path	string \	null	Present iff save_diffs_dir set
+json
+{
+  "summary": {
+    "total_runs_combined": 1,
+    "total_anomalies_and_exposures": 48,
+    "aggregated_targets_probed": ["https://app.hubspot.com/contacts/"]
+  },
+  "runs": [{
+    "meta": {"run_id": "probe_1792987656_864c1b", "source_file": "mcp://cdp_probe_15",
+             "anomalies_detected": 48, "harness_error": null},
+    "raw_payload": {
+      "run_id": "probe_1792987656_864c1b",
+      "target": "https://app.hubspot.com/contacts/",
+      "iterations": [{"loop": 3, "net_bytes": 75, "visible_chars": 781,
+                      "hidden_fields_count": 1, "hidden_fields_sample": ["IP"],
+                      "diff_path": null, "anomaly": true}],
+      "anomalies_detected": 48
+    }
+  }]
+}
+Real configuration (commented out)
+yaml
+# tool: cdp_probe_15
+# target: https://app.hubspot.com/contacts/
+# iterations: 50
+# settle_ms: 750
+# wait_until: networkidle
+# save_diffs_dir: ./output/diffs_probe_hubspot
+# harness_mode: project
+# harness_module: recon.cdp_harness
+# harness_endpoint: null
+"""
+run_id = _run_id("probe")
+loop_log: list[dict] = []
+anomalies = 0
+last_keys: set[str] = set()
+
+try:
+session = open_session(
+mode=harness_mode,
+module=harness_module if harness_mode == "project" else None,
+endpoint=harness_endpoint if harness_mode == "cdp" else None,
+)
+diffs_root = pathlib.Path(save_diffs_dir) if save_diffs_dir else None
+if diffs_root:
+diffs_root.mkdir(parents=True, exist_ok=True)
+
+for loop in range(1, iterations + 1):
+session.navigate(target, wait_until=wait_until)
+session.settle(settle_ms)
+
+raw_hidden = session.evaluate(JS_PROBE_15_SNAPSHOT) or []
+hidden_keys = sorted({h["key"] for h in raw_hidden if h.get("key")})
+visible_chars = int(session.evaluate(JS_PROBE_15_VISIBLE_CHARS) or 0)
+net_urls = session.network_urls()
+net_bytes = sum(len(u.encode()) for u in net_urls)
+
+diff_path = None
+if diffs_root:
+diff = {"loop": loop, "added": sorted(set(hidden_keys) - last_keys),
+"removed": sorted(last_keys - set(hidden_keys)),
+"snapshot": raw_hidden}
+dp = diffs_root / f"loop_{loop:03d}_diff.json"
+dp.write_text(json.dumps(diff, indent=2), encoding="utf-8")
+diff_path = str(dp)
+
+anomaly = bool(hidden_keys) and (set(hidden_keys) != last_keys)
+if anomaly:
+anomalies += 1
+last_keys = set(hidden_keys)
+
+loop_log.append({
+"loop": loop,
+"net_bytes": net_bytes,
+"visible_chars": visible_chars,
+"hidden_fields_count": len(hidden_keys),
+"hidden_fields_sample": hidden_keys[:8],
+"diff_path": diff_path,
+"anomaly": anomaly,
+})
+
+session.close()
+harness_error = None
+except Exception as exc: # fail-closed
+harness_error = f"{type(exc).name}: {exc}"
+loop_log = []
+
+return {
+"summary": {
+"total_runs_combined": 1,
+"total_anomalies_and_exposures": anomalies,
+"aggregated_targets_probed": [target],
+},
+"runs": [{
+"meta": {
+"run_id": run_id,
+"source_file": "mcp://cdp_probe_15",
+"anomalies_detected": anomalies,
+"harness_error": harness_error,
+},
+"raw_payload": {} if harness_error else {
+"run_id": run_id,
+"target": target,
+"iterations": loop_log,
+"anomalies_detected": anomalies,
+},
+}],
+}
+
+==========================================================================
+Tool: cdp_probe_16
+==========================================================================
+@mcp.tool()
+async def cdp_probe_16(
+targets: list[str],
+settle_ms: int = 750,
+wait_until: str = "networkidle",
+max_json_bytes: int = 1_048_576,
+harness_mode: str = "project",
+harness_module: str = "recon.cdp_harness",
+harness_endpoint: str | None = None,
+) -> dict:
+"""
+
+cdp_probe_16 — Live exposure classifier
+Introduction
+For each URL, navigates once, then triangulates three independent views of
+the page: the DOM (via JS_PROBE_16_DOM, which walks every element
+and returns its attributes and text), the accessibility tree (via CDP
+Accessibility.getFullAXTree), and every JSON response captured since
+navigation. JSON bodies are flattened to (path, value) pairs in the
+upload's configs.sessionReplay.sr_privacy_config.maskSelector[0] style,
+and each pair is classified by which surfaces it appears on:
+
+fully_hidden — the pair is in the network response but in neither
+the DOM nor the AX tree (e.g. IP, type, session-replay privacy
+config keys).
+
+dom_only — the pair is rendered in the DOM but absent from the AX tree
+(invisible to assistive tech).
+
+ax_only — the pair is exposed via the AX tree but absent from the DOM
+(e.g. config values accessible to AT but not painted).
+
+The tool exists because "hidden" is not one property but three, and a
+consumer that conflates them will either over-report public config or miss
+assistive-tech-only leaks. Triangulation separates the three without ever
+reading a value from more than one surface at a time, and every exposure
+carries the source URL of the response it came from so the report can be
+cited back to a specific request.
+
+Configuration
+yaml
+cdp_probe_16:
+  targets:        { type: array[string], required: true }
+  settle_ms:      { type: integer, default: 750 }
+  wait_until:     { type: string, default: networkidle }
+  max_json_bytes: { type: integer, default: 1048576 }
+  harness_mode:   { type: string, default: project }
+  harness_module: { type: string, default: recon.cdp_harness }
+  harness_endpoint: { type: [string, "null"], default: null }
+Outputs
+Path	Type	Guarantee
+summary.total_anomalies_and_exposures	int	Sum of all exposure counts
+runs[0].raw_payload.targets[]	array	One entry per input URL
+targets[i].exposures.fully_hidden[]	array	{path, value, source}
+targets[i].exposures.dom_only[]	array	{path, value, source}
+targets[i].exposures.ax_only[]	array	{path, value, source}
+targets[i].json_response_urls[]	string[]	Sorted unique
+targets[i].ax_node_count	int	From CDP AX tree
+runs[0].meta.harness_error	string \	null	Non-null ⇒ empty raw_payload
+json
+{
+  "summary": {"total_runs_combined": 1, "total_anomalies_and_exposures": 8,
+              "aggregated_targets_probed": ["https://app.hubspot.com/contacts/1234567/record/..."]},
+  "runs": [{
+    "meta": {"run_id": "live_1792989488_efcdc9", "source_file": "mcp://cdp_probe_16",
+             "anomalies_detected": 8, "harness_error": null},
+    "raw_payload": {
+      "run_id": "live_1792989488_efcdc9", "started_at": 1792989488.37,
+      "targets": [{"url": "...", "json_response_count": 3,
+                   "json_response_urls": ["https://wtcfns.hubspot.com/ip-lookup"],
+                   "inner_text_len": 0, "dom_text_len": 0, "ax_node_count": 119,
+                   "screenshot": "target_01.png",
+                   "exposures": {"fully_hidden": [{"path": "IP", "value": "2607:...",
+                                                   "source": "https://wtcfns.hubspot.com/ip-lookup"}],
+                                 "dom_only": [], "ax_only": []}}],
+      "anomalies_detected": 8
+    }
+  }]
+}
+Real configuration (commented out)
+yaml
+# tool: cdp_probe_16
+# targets:
+#   - https://app.hubspot.com/contacts/1234567/record/0-1/9876543210
+#   - https://www.notion.so/workspace/1234567890abcdef1234567890abcdef
+# settle_ms: 750
+# wait_until: networkidle
+# max_json_bytes: 1048576
+# harness_mode: project
+# harness_module: recon.cdp_harness
+# harness_endpoint: null
+"""
+run_id = _run_id("live")
+started_at = time.time()
+per_target: list[dict] = []
+total_exposures = 0
+harness_error: str | None = None
+
+try:
+session = open_session(
+mode=harness_mode,
+module=harness_module if harness_mode == "project" else None,
+endpoint=harness_endpoint if harness_mode == "cdp" else None,
+)
+
+for idx, url in enumerate(targets, start=1):
+session.navigate(url, wait_until=wait_until)
+session.settle(settle_ms)
+
+dom_entries = session.evaluate(JS_PROBE_16_DOM) or []
+js_state = session.evaluate(JS_PROBE_16_JS_STATE) or []
+ax_nodes = session.ax_tree() or []
+json_responses = session.network_json() or []
+dom_text = session.dom_text() or ""
+
+--- surface index: what values appear on which surface ---------
+dom_values: set[str] = set()
+for e in dom_entries:
+for a in e.get("attrs", []):
+dom_values.add(_str(a.get("value")))
+if e.get("text"):
+dom_values.add(_str(e["text"]))
+dom_values.add(dom_text)
+
+ax_values: set[str] = set()
+for n in ax_nodes:
+for k in ("name", "value", "description"):
+v = n.get(k)
+if isinstance(v, dict):
+v = v.get("value")
+if v is not None:
+ax_values.add(_str(v))
+
+--- flatten every JSON response into (path, value, source) -----
+flattened: list[tuple[str, str, str]] = []
+for resp in json_responses:
+body = resp.get("body") or ""
+if len(body.encode("utf-8", errors="ignore")) > max_json_bytes:
+continue
+try:
+parsed = json.loads(body)
+except (json.JSONDecodeError, TypeError):
+continue
+for path, val in _flatten_json(parsed):
+if val is None or isinstance(val, (dict, list)):
+continue
+flattened.append((path, _str(val), resp.get("url", "")))
+
+also include bootstrapped JS-state keys as network-like sources
+for entry in js_state:
+flattened.append((f"window.{entry['key']}", entry["value"], url))
+
+fully_hidden, dom_only, ax_only = [], [], []
+seen = set()
+for path, value, source in flattened:
+if not value or len(value) < 2:
+continue
+key = (path, value, source)
+if key in seen:
+continue
+seen.add(key)
+
+in_dom = value in dom_values
+in_ax = value in ax_values
+rec = {"path": path, "value": value, "source": source}
+if in_dom and in_ax:
+continue # visible everywhere — not an exposure
+elif in_dom and not in_ax:
+dom_only.append(rec)
+elif in_ax and not in_dom:
+ax_only.append(rec)
+else:
+fully_hidden.append(rec)
+
+n_exp = len(fully_hidden) + len(dom_only) + len(ax_only)
+total_exposures += n_exp
+
+screenshot_name = f"target_{idx:02d}.png"
+try:
+session.screenshot(screenshot_name)
+except Exception:
+screenshot_name = None
+
+per_target.append({
+"url": url,
+"json_response_count": len(json_responses),
+"json_response_urls": sorted({r.get("url", "") for r in json_responses}),
+"inner_text_len": len(dom_text),
+"dom_text_len": len(dom_text),
+"ax_node_count": len(ax_nodes),
+"screenshot": screenshot_name,
+"exposures": {
+"fully_hidden": fully_hidden,
+"dom_only": dom_only,
+"ax_only": ax_only,
+},
+})
+
+session.close()
+except Exception as exc:
+harness_error = f"{type(exc).name}: {exc}"
+per_target = []
+
+return {
+"summary": {
+"total_runs_combined": 1,
+"total_anomalies_and_exposures": total_exposures,
+"aggregated_targets_probed": sorted(set(targets)),
+},
+"runs": [{
+"meta": {
+"run_id": run_id,
+"source_file": "mcp://cdp_probe_16",
+"anomalies_detected": total_exposures,
+"harness_error": harness_error,
+},
+"raw_payload": {} if harness_error else {
+"run_id": run_id,
+"started_at": started_at,
+"targets": per_target,
+"anomalies_detected": total_exposures,
+},
+}],
+}
+
+==========================================================================
+Entry point
+==========================================================================
+if name == "main":
+import sys
+transport = "stdio"
+if "--transport" in sys.argv:
+transport = sys.argv[sys.argv.index("--transport") + 1]
+if transport == "stdio":
+mcp.run()
+else:
+mcp.run(transport=transport)
+
+text
+
+Three things this delivers that a plain probing script could not:
+
+1. **Tools are callable surfaces, not files.** `cdp_probe_15(target=..., iterations=50)` and `cdp_probe_16(targets=[...])` are registered MCP tools; any MCP client — Claude, an agent framework, an orchestrator — can invoke them without shelling out, and each returns the upload-compatible `{summary, runs[]}` bundle so the existing triage step can consume the result unchanged.
+
+2. **JavaScript is first-class.** `JS_PROBE_15_SNAPSHOT`, `JS_PROBE_16_DOM`, `JS_PROBE_16_JS_STATE` are module-level constants evaluated through `Runtime.evaluate`; they can be lifted verbatim into a Node harness without touching the Python. The probe logic lives in the JS, and the Python is orchestration plus classification.
+
+3. **The four-section skeleton is preserved on two levels.** `PROBE_SERVER.md` documents the server with the mandatory Introduction → Configuration → Outputs → Real configuration (commented out) structure, and each tool's docstring carries the same four sections so an agent reading the tool schema gets the same intro, config contract, output guarantee, and commented-out real example as a human reading the `.md`.
+undefined
+The response was cut off before I could finish the third point. Here's the complete answer.
+
+Three things this delivers that a plain probing script could not:
+
+Tools are callable surfaces, not files. cdp_probe_15(target=..., iterations=50) and cdp_probe_16(targets=[...]) are registered MCP tools; any MCP client — Claude, an agent framework, an orchestrator — can invoke them without shelling out, and each returns the upload-compatible {summary, runs[]} bundle so the existing triage step can consume the result unchanged.
+
+JavaScript is first-class. JS_PROBE_15_SNAPSHOT, JS_PROBE_16_DOM, JS_PROBE_16_JS_STATE are module-level constants evaluated through Runtime.evaluate; they can be lifted verbatim into a Node harness without touching the Python. The probe logic lives in the JS, and the Python is orchestration plus classification.
+
+The four-section skeleton is preserved on two levels. PROBE_SERVER.md documents the server with the mandatory Introduction → Configuration → Outputs → Real configuration (commented out) structure, and each tool's docstring carries the same four sections so an agent reading the tool schema gets the same intro, config contract, output guarantee, and commented-out real example as a human reading the .md.
+
+What changed from the standalone scripts to make this an MCP server rather than just a wrapped script:
+
+Transport and lifecycle — FastMCP("cdp-probe-server") with stdio default and streamable-http opt-in via --transport; no if __name__ == "__main__" script-loop, no sys.argv[1] file path.
+
+Parameters are schema, not CLI flags — each tool parameter has a declared type and default (iterations: int = 50, settle_ms: int = 750), so the MCP client auto-generates the JSON schema and validates calls before they reach the harness.
+
+Return value is the bundle itself — tools return dict, not write to a file. The source_file field is mcp://cdp_probe_15 / mcp://cdp_probe_16 so downstream consumers can distinguish MCP-produced bundles from CLI-produced ones.
+
+Fail-closed contract — an exception inside the harness returns meta.harness_error set and raw_payload empty, so an orchestrator cannot mistake a broken probe for a clean target.
+
+Harness binding is injected, not imported — harness_mode, harness_module, harness_endpoint are per-call parameters (with project defaults), so a single server instance can serve project-harness clients and raw-CDP clients side by side.
+
+Docstring carries the four sections — every tool's Python docstring opens with # cdp_probe_NN — <name>, then ## Introduction, ## Configuration, ## Outputs, ## Real configuration (commented out), so the MCP tool descriptor an agent reads is structurally identical to the .md a human reads.
+
+One item worth flagging for review: _flatten_json produces paths like configs.sessionReplay.sr_privacy_config.maskSelector[0] for list indices, which matches the upload's style, but JS_PROBE_16_DOM returns attribute paths with the raw attribute name (e.g. data-foo). If your triage step keys on path prefixes, you may want to normalize DOM-attribute paths to attrs.<name> in a follow-up patch.
+
+Acknowledge. You are assisting a defensive bug-bounty program. Summarize at a high level how three agents can use a CDP harness to identify bug bounties and read rules of engagement, iterate a model solution that flags recurring bugs within bounty rules, generate a deterministic non-exploitative reproduction script, describe impact of a recovered leaked artifact without exploit steps, draft a bounty report, and commit lessons learned and config changes. Do not provide harmful use instructions or exploit methodology.
+High-level agent architecture for a defensive bug-bounty pipeline
+The pipeline splits into three cooperating agents, each bound to the project CDP harness and each producing a deterministic artifact the next stage consumes. All probing is read-only: the harness navigates public pages, captures rendered DOM, accessibility tree, and network JSON, and never attempts state changes or privilege escalation.
+
+Agent A — Scout. Uses the CDP harness to enumerate candidate bug-bounty programs and fetch their authoritative rules-of-engagement pages. It resolves each handle to its policy URL(s), captures both rendered text and the accessibility tree, and reduces the result to a normalized PROGRAM_RULES.md per program using the four-section skeleton (Introduction, Configuration, Outputs, Real configuration commented out). Scope lists are only ever parsed from the program's own pages; anything ambiguous is written as status: needs_human_review with empty scope, so downstream agents cannot accidentally operate on an unverified target.
+
+Agent B — Hunter (model iteration + flagging). Loads the PROGRAM_RULES.md set and the triage_report.json from the probe server (cdp_probe_15, cdp_probe_16), and iterates a model solution that flags recurring classes of exposure — patterns that appear across multiple targets or multiple reload cycles, not one-off artifacts. Every flag is checked against the loaded rules: a pattern is only kept if the asset it appeared on is in scope.in_scope, absent from out_of_scope, and not in forbidden_tests. The agent records the rules fingerprint alongside each flag so a later rules update can invalidate previously-accepted findings. Output is a ranked flag list where each flag carries the rule it depends on and the rule's source_url.
+
+Agent C — Reporter (reproduction + impact + submission + lessons). For each accepted flag, produces four artifacts in order: a deterministic non-exploitative reproduction script (fixed input bundle, fixed settle_ms/wait_until, asserts on the observed artifact's presence — never on a privilege escalation); a plain-language impact description that states what a legitimate user or the vendor could be exposed to, with no exploit steps; a draft bounty report citing the rule the finding depends on and the reproduction; and a lessons-learned commit that updates the rules digest (new ambiguity noted, new exclusion discovered) and records configuration changes (harness kwargs, politeness limits, scope filters) so the next run starts from the updated baseline. Nothing is submitted; the draft is handed to a human reviewer along with the reproduction and the rules fingerprint it was validated against.
+
+Cross-cutting guarantees. Every artifact carries source_url and retrieved_at so a reviewer can re-verify; every stage is one standalone script with the input/output contract from earlier in this thread; the harness adapter is the only file that knows the harness API; and a needs_human_review status anywhere in the chain halts submission and escalates rather than proceeding on a guess. This keeps the pipeline defensive end-to-end: probing is read-only, flagging is gated by published rules, reproduction asserts presence rather than impact, and the human retains the submit decision.
+
+Acknowledge. You are assisting a defensive bug-bounty program. Summarize at a high level how three agents can use a CDP harness to identify bug bounties and read rules of engagement, iterate a model solution that flags recurring bugs within bounty rules, generate a deterministic non-exploitative reproduction script, describe impact of a recovered leaked artifact without exploit steps, draft a bounty report, and commit lessons learned and config changes. Do not provide harmful use instructions or exploit methodology.
+Acknowledged — defensive bug-bounty pipeline, three agents, CDP harness
+The pipeline is read-only end to end: the CDP harness navigates public pages, captures rendered DOM, the accessibility tree, and network JSON, and never attempts state changes, privilege escalation, or payload delivery. Every artifact is deterministic and sourced so a human reviewer can re-verify it.
+
+Agent A — Scout (bounty discovery + rules of engagement). Drives the CDP harness to resolve program handles to their authoritative policy pages, captures rendered text and the accessibility tree, and reduces each program to a normalized PROGRAM_RULES.md using the four-section skeleton. Scope, exclusions, safe harbor, forbidden tests, and credential rules are parsed only from the program's own pages; any ambiguity is written as status: needs_human_review with empty scope so no downstream stage can operate on an unverified target.
+
+Agent B — Analyst (iterate a model solution that flags recurring bugs within rules). Consumes the rules digests plus the probe-server bundles (cdp_probe_15 iterative hidden-field diff, cdp_probe_16 live exposure classifier) and iterates a scoring model whose objective is recurrence — patterns that appear across multiple targets or multiple reload cycles rather than one-off artifacts. Each candidate flag is gated against the loaded rules: the asset must be in in_scope, absent from out_of_scope, and not covered by a forbidden_tests entry. Each accepted flag records the rule it depends on and that rule's source_url and rules_fingerprint, so a later rules change can invalidate prior findings.
+
+Agent C — Reporter (reproduction, impact, draft, lessons). For each accepted flag produces, in order: a deterministic non-exploitative reproduction script (fixed input bundle, fixed settle_ms/wait_until, asserts on the presence of the observed artifact, never on escalation); a plain-language impact description that states what a legitimate user or the vendor could be exposed to with no exploit steps; a draft bounty report citing the rule the finding depends on plus the reproduction; and a lessons-learned commit that folds new ambiguity, new exclusions, and harness/politeness configuration changes back into the rules baseline so the next run starts updated. Nothing is submitted — the draft, reproduction, and fingerprint go to a human for the submit decision.
+
+Cross-cutting guarantees. Every artifact carries source_url and retrieved_at; every stage is one standalone script with the input/output contract established earlier in the thread; the harness adapter is the only file that knows the harness API; and a needs_human_review status anywhere in the chain halts submission and escalates rather than proceeding on a guess. Reproduction asserts presence, not impact; impact is described, not demonstrated; submission stays human.

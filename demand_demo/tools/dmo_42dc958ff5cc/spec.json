@@ -1,0 +1,26 @@
+{
+  "chain": [
+    {
+      "tool_id": 1,
+      "tool_name": "cdp_01_zero_delay_spa_execution"
+    },
+    {
+      "tool_id": 2,
+      "tool_name": "cdp_02_live_api_payload_harvesting"
+    },
+    {
+      "tool_id": 3,
+      "tool_name": "cdp_03_axtree_navigation"
+    }
+  ],
+  "composed_from": [
+    "opp_000000000001"
+  ],
+  "demo_id": "dmo_42dc958ff5cc",
+  "generated_at": "2026-10-30T20:26:26+00:00",
+  "input_mode": "synthetic_fixture",
+  "min_confidence": 0.5,
+  "sources": [
+    "http://synthetic.invalid/landing-qa"
+  ]
+}

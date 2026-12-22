@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2027/schema",
+  "version": 1,
+  "description": "Policy configuration for cdp-fleet-mcp — deny-by-default, per-origin allow/block, per-capability enable, secrets redaction, output quotas, console filtering.",
+  "meta": {
+    "created": "2026-10-21",
+    "source": "cdp_tools_integrations_05_policy_secrets.md (Phase _05 of 7)",
+    "failClosed": true
+  },
+  "global": {
+    "defaultAction": "deny",
+    "exposeLiveView": false,
+    "consoleLevel": "warning",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36",
+    "viewport": { "width": 1440, "height": 900, "deviceScaleFactor": 1, "mobile": false },
+    "outputDir": "./policy_output",
+    "outputMaxSizeBytes": 104857600,
+    "imageResponses": "omit",
+    "secrets": {
+      "enabled": true,
+      "dotenvPath": ".env.policy",
+      "redactionToken": "[REDACTED]",
+      "auditDigestsOnly": true
+    },
+    "tokenBucket": {
+      "defaultCapacity": 20,
+      "defaultRefillPerMinute": 60,
+      "ttlSeconds": 3600
+    },
+    "circuitBreaker": {
+      "enabled": true,
+      "windowMs": 60000,
+      "errorThreshold": 10,
+      "tripAction": "pause_promotions"
+    }
+  },
+  "origins": {
+    "https://chat.z.ai": {
+      "action": "allow",
+      "capabilities": ["snapshot", "pdf", "vision", "devtools", "network", "console", "storage"],
+      "tokenBucket": { "capacity": 30, "refillPerMinute": 120 },
+      "redirectRecheck": true
+    },
+    "https://z.ai": {
+      "action": "allow",
+      "capabilities": ["snapshot", "pdf", "vision", "devtools", "network", "console", "storage"],
+      "tokenBucket": { "capacity": 30, "refillPerMinute": 120 },
+      "redirectRecheck": true
+    },
+    "http://127.0.0.1:8781": {
+      "action": "allow",
+      "capabilities": ["snapshot", "pdf", "vision", "devtools", "network", "console", "storage"],
+      "redirectRecheck": true
+    },
+    "https://example.com": {
+      "action": "allow",
+      "capabilities": ["snapshot", "pdf", "vision", "devtools", "network", "console", "storage"],
+      "redirectRecheck": true
+    }
+  },
+  "blocklist": [
+    "chrome://*",
+    "devtools://*",
+    "about:blank",
+    "data:*",
+    "javascript:*",
+    "blob:*",
+    "file:*"
+  ],
+  "allowlist": [],
+  "capabilities": {
+    "snapshot": {
+      "description": "Snapshot-first deterministic refs (I2) — t03, t34, t58, t70",
+      "tools": ["cdp_03_axtree_navigation", "cdp_34_dom_snapshot_diffing", "cdp_58_ax_action_grammar_compiler", "cdp_70_deterministic_frame_capture"]
+    },
+    "pdf": {
+      "description": "Deterministic document factory (t52) — print-media PDF with content-addressed SHA-256",
+      "tools": ["cdp_52_deterministic_document_factory"]
+    },
+    "vision": {
+      "description": "Vision capability — screencast telemetry (t31) + deterministic frame capture (t70)",
+      "tools": ["cdp_31_screencast_telemetry", "cdp_70_deterministic_frame_capture"]
+    },
+    "devtools": {
+      "description": "DevTools capability — compositor memory forensics (t32), CPU flamegraph (t33), trace-backed SLA (t64)",
+      "tools": ["cdp_32_compositor_memory_forensics", "cdp_33_cpu_flamegraph", "cdp_64_trace_backed_sla"]
+    },
+    "network": {
+      "description": "Network capability — live API payload harvesting (t02), websocket frames (t11, t57), speculation preload (t36)",
+      "tools": ["cdp_02_live_api_payload_harvesting", "cdp_11_websocket_frame_interception", "cdp_36_speculation_preload_injection", "cdp_57_websocket_typed_bus"]
+    },
+    "console": {
+      "description": "Console capability — console messages capture, rollback (t66)",
+      "tools": ["cdp_66_console_error_auto_rollback"]
+    },
+    "storage": {
+      "description": "Storage capability — cookies, trust tokens, IndexedDB, CacheStorage (t05, t12, t13, t60)",
+      "tools": ["cdp_05_auth_session_persistence", "cdp_12_cookie_trust_token_extraction", "cdp_13_indexeddb_harvest", "cdp_60_local_db_bulk_exfiltration"]
+    }
+  },
+  "redis": {
+    "enabled": true,
+    "namespaces": {
+      "audit": "audit:policy",
+      "tokenBucket": "policy:bucket",
+      "circuitBreaker": "policy:breaker",
+      "skills": "skills:"
+    }
+  },
+  "workerEnforcement": {
+    "enabled": true,
+    "isolationCheck": "pageGlobalsLeaked",
+    "redactionOverlay": true,
+    "subtleCryptoHashing": true,
+    "riskScoreThreshold": 0.15
+  }
+}
